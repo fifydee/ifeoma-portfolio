@@ -77,3 +77,24 @@ Important limitations:
 - SWOT labels are analyst-organized signals from filing passages, not definitive conclusions. Risk disclosures are not automatically evidence that a weakness has materialized.
 - Filing HTML can contain tables, inline XBRL and unusual structures; simple text extraction may omit context or miss relevant passages.
 - A complete strategic analyst still requires a grounded AI model integration and additional reputable market, industry, product, patent and regulatory sources. Until then, the interface should not claim that it has produced a comprehensive competitive ranking.
+
+## AI research and analyst integration
+
+CompanyLens now includes a server-side AI analysis route at POST /api/companylens/analyze. It uses the OpenAI Responses API with hosted web search. The browser sends selected issuer identifiers, extracted annual-filing passages, and retrieved financial observations; the server sends bounded evidence context to the model. The API key is never sent to the browser.
+
+Required Cloudflare Pages Production secret:
+- OPENAI_API_KEY: an OpenAI API key with API billing enabled.
+Optional:
+- COMPANYLENS_MODEL: model override. Defaults to gpt-6.2-astra.
+
+After setting the secret, redeploy the Pages project. The same key must be configured separately in Preview only if preview deployments should call the AI route. ChatGPT subscription access does not include OpenAI API usage or API credits; API usage is billed separately under the OpenAI API account.
+
+The AI report route generates a comparative executive synthesis, competitive-position analysis, evidence-classified SWOT, innovation and risk analysis, caveats, and source references. The AI analyst chat uses the same retrieved filing passages and metrics, adds current web research, and answers follow-up questions. The UI labels claims as reported facts, analyst interpretations, or hypotheses and renders source links where returned.
+
+Important limitations:
+- AI-generated conclusions are research analysis, not audited facts. Users must inspect linked source documents.
+- Web search domain filters currently prioritize SEC filings, selected issuer domains, regulators and major financial news sources. This is not yet comprehensive global coverage.
+- The annual filing extractor is rule-assisted and may omit tables, footnotes, inline XBRL or relevant passages. The model cannot recover evidence that was not retrieved.
+- The model is instructed to abstain when support is insufficient and not to infer market share or competitive leadership without evidence.
+- API latency and usage costs apply. The endpoint caps the number of companies and evidence context per request; production rate limiting, authentication, quotas, observability and abuse prevention remain necessary before broad public launch.
+- The application does not yet persist conversations or reports.
