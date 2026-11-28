@@ -38,7 +38,8 @@ export async function onRequestGet({ request, env }) {
       competition: pick(sentences, /compet(e|ition|itive)|market share|pricing|price leadership|customer experience|market position|retail landscape/i, 8),
       strategy: pick(sentences, /strategy|strategic|investment in|automation|digital|artificial intelligence|\bAI\b|technology|innovation|growth initiative/i, 10),
       risks: pick(sentences, /risk|may adversely|could adversely|uncertaint|supply chain|cyber|regulat|litigation|labor|wage|inflation|consumer demand/i, 12),
-      innovation: pick(sentences, /research and development|\bR&D\b|artificial intelligence|\bAI\b|technology|automation|patent|digital platform|machine learning/i, 10)
+      innovation: pick(sentences, /research and development|\bR&D\b|artificial intelligence|\bAI\b|technology|automation|patent|digital platform|machine learning/i, 10),
+      workforce: pick(sentences, /employees|associates|team members|workforce|headcount|employee count|personnel|full-time|part-time/i, 14)
     };
     return json({
       issuer: { cik, name: submissions.name || null },
