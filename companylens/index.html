@@ -52,7 +52,7 @@
 <div class="panel"><div class="panel-kicker">At a glance</div><h3>What stands out</h3><div class="brief-copy" id="executive-insight"></div></div>
 </div>
 <div class="panel table-panel"><div class="panel-title-row"><div><div class="panel-kicker">Side-by-side metrics</div><h3>Company snapshot</h3></div><span class="source-status" id="snapshot-status">AWAITING SOURCE DATA</span></div><div class="table-scroll" id="snapshot-table"></div></div>
-<div class="feedback-row">Was this report structure useful? <button onclick="feedback('yes')">Yes, useful</button><button onclick="feedback('no')">Needs improvement</button><span id="feedback-status"></span></div>
+
 </section>
 <section class="tab-panel" id="tab-profiles"><div class="company-cards" id="profile-cards"></div></section>
 <section class="tab-panel" id="tab-financials">
@@ -410,7 +410,7 @@ function renderReport(){
 function switchTab(name){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.id==='tab-'+name));}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3600)}
-function feedback(v){$('#feedback-category').value=v==='yes'?'positive':'improvement';$('#feedback-form').scrollIntoView({behavior:'smooth',block:'center'});}
+function feedback(v){$('#feedback-category').value=v==='yes'?'positive':'usability';$('#feedback-form').scrollIntoView({behavior:'smooth',block:'center'});}
 function addMessage(text,who){const m=document.createElement('div');m.className='message '+who;m.textContent=text;if(who==='assistant'){const s=document.createElement('small');s.textContent='AI-ASSISTED · SOURCE-GROUNDED';m.append(s)}$('#chat-messages').append(m);$('#chat-messages').scrollTop=$('#chat-messages').scrollHeight}
 function analystAnswer(q){
  const lower=q.toLowerCase(), vals=selected.map(company);
