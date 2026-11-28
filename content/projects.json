@@ -1,5 +1,20 @@
 [
   {
+    "title": "CompanyLens",
+    "category": "Digital products",
+    "year": "2026",
+    "summary": "A free AI-assisted company comparison workspace that helps people compare public companies, understand their performance and explore the evidence behind the numbers.",
+    "featured": true,
+    "status": "Published",
+    "image": "companylens-preview.svg",
+    "demo": "https://companylens.pages.dev/",
+    "context": "The idea came from my experience with secondary research. Comparing two or more companies often means moving between annual reports, 10-K filings, financial tables and different sources. I wanted a clearer place to bring the comparison together and make it easier to see what is similar, what is different and what deserves a closer look.",
+    "approach": "I built a research workspace that retrieves available company disclosures, presents reported financial figures with their reporting periods and sources, and uses an AI analyst to help explain the evidence. The beta currently focuses on supported US SEC registrants.",
+    "tools": "AI-assisted research, OpenAI API, SEC EDGAR company facts and filings, Cloudflare Pages Functions, HTML, CSS and JavaScript.",
+    "outcome": "CompanyLens turns a multi-document research task into a structured side-by-side comparison with financial performance, company profiles, competitive analysis, SWOT observations, innovation and risk, source links and follow-up questions.",
+    "learning": "The project reinforced that a useful AI tool needs more than a model. It needs a clear problem, trustworthy source data, careful comparisons, visible limitations and a way for people to challenge the results."
+  },
+  {
     "title": "A new project is on its way",
     "category": "AI video",
     "year": "2026",
