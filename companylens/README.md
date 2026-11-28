@@ -1,6 +1,6 @@
 # CompanyLens
 
-CompanyLens is an independent company-comparison product preview currently staged at `/companylens/` within the Ifeoma Degge portfolio repository. A separate repository and deployment remain the intended production architecture.
+CompanyLens is an independent company-comparison product preview currently staged at `/companylens/` within the Ifeoma Degge portfolio repository. The application currently lives in this portfolio repository. It can also be deployed as a separate Cloudflare Pages project from the same repository, using `companylens/` as its project root, so it receives its own `pages.dev` URL without requiring a new GitHub repository.
 
 ## Product direction
 
@@ -19,26 +19,26 @@ An AI company comparison analyst for publicly listed companies worldwide, includ
 
 ## Important limitations
 
-The financial comparison no longer displays invented sample figures. Supported issuer facts are retrieved from SEC Company Facts and labelled as reported XBRL; calculated values are labelled as derived. The SEC makes standard-taxonomy XBRL facts available from company filings, but these facts remain filer-submitted disclosures and are not an SEC audit or guarantee of accuracy. SWOT and competitive analysis remain unpopulated until sourced evidence is available. The local analyst is not connected to a live AI model.
+The financial comparison no longer displays invented sample figures. Supported issuer facts are retrieved from SEC Company Facts and labelled as reported XBRL; calculated values are labelled as derived. The SEC makes standard-taxonomy XBRL facts available from company filings, but these facts remain filer-submitted disclosures and are not an SEC audit or guarantee of accuracy. SWOT and competitive analysis remain unpopulated until sourced evidence is available. The server-side analyst is connected to the OpenAI Responses API with hosted web search. The API key remains in Cloudflare secrets and is not exposed to the browser.
 
 The SEC connector is US-only. It requires `SEC_USER_AGENT` in Cloudflare Pages Preview and Production environments, with an application name and monitored contact email. Do not hardcode this identity in client-side code.
 
 A ticker-directory match is not conclusive exchange-listing verification. SEC XBRL concepts may omit custom tags, and each metric's latest annual observation can have a different period. No cross-company comparison should be treated as verified until period, unit, currency and issuer eligibility checks pass.
 
-No live AI model, Nigerian/African exchange connectors, user accounts, saved reports, email delivery or server-side persistence are connected yet.
+Nigerian/African exchange connectors, user accounts, saved reports, email delivery, production rate limiting and server-side persistence are not connected yet.
 
 ## Next engineering milestones
 
 1. Expand the live SEC pilot beyond the initial supported issuers; strengthen unit/period validation, filing-level source links and exchange verification.
 2. Add public exchange registries and filing sources for NGX and other African markets.
-3. Build the secure server-side AI analyst grounded in retrieved filing evidence and the source ledger.
+3. Harden the secure server-side AI analyst with structured response validation, rate limiting, usage controls and monitoring.
 4. Add report persistence, secure accounts, consent-based email capture and feedback handling.
-5. Create a dedicated CompanyLens repository and independent production deployment.
+5. Create an independent Cloudflare Pages project rooted at `companylens/` (same GitHub repository is sufficient) and optionally attach a dedicated custom domain.
 6. Add automated tests, accessibility checks, source integrity checks and deployment monitoring.
 
 ## Deployment
 
-The parent repository is a static Cloudflare Pages site with Pages Functions. The preview route is `/companylens/`; the API routes are under `/api/companylens/`. The deployment has not been verified in production in this work session.
+The parent repository is a static Cloudflare Pages site with Pages Functions. The portfolio project serves CompanyLens at `/companylens/`; its API routes are under `/api/companylens/`. A standalone deployment is prepared by mirroring the Pages Functions into `companylens/functions/`. Create a second Cloudflare Pages project connected to this same repository, set its root directory to `companylens`, leave the build command empty and set the output directory to `.`. Configure `SEC_USER_AGENT` and `OPENAI_API_KEY` separately in that project's Production environment, then deploy. This produces a dedicated `*.pages.dev` URL. A custom domain can be attached later.
 
 ## Live SEC comparison pilot
 
