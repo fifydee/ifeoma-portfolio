@@ -164,7 +164,7 @@ function generateLiveComparison(){
   liveFactsById=Object.fromEntries(entries);
   renderLiveComparison();
   $('#report-sub').textContent+=' · retrieving annual filing research';
-  Promise.all(chosen.map(async company=>{
+  return Promise.all(chosen.map(async company=>{
    const response=await fetch('/api/companylens/research?cik='+encodeURIComponent(company.cik),{headers:{Accept:'application/json'}});
    const data=await response.json();
    if(!response.ok)throw new Error(company.ticker+': '+(data.error||'Annual filing research unavailable'));
