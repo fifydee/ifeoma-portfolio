@@ -271,7 +271,7 @@ function renderStrategicResearch(research){
  const vals=selected.map(company), records=vals.map(company=>({company,data:research[company.id]})).filter(x=>x.data);
  const get=(record,key)=>record.data.sections?.[key]||[];
  const link=(record)=>'<a href="'+escapeHtml(record.data.filing.url)+'" target="_blank" rel="noopener noreferrer">Source: '+escapeHtml(record.data.filing.form)+' · filed '+escapeHtml(record.data.filing.filedAt)+' ↗</a>';
- const cell=(items)=>items.length?items.slice(0,3).map(x=>'<p class="brief-copy">'+escapeHtml(x)+'</p>').join(''):'<span class="metric-sub">Not found in extracted annual filing passages.</span>';
+ const cell=(items)=>items.length?items.slice(0,3).map(x=>{const text=String(x).trim();const short=text.length>280?text.slice(0,277).replace(/\\s+\\S*$/,'')+'…':text;return '<p class="brief-copy">'+escapeHtml(short)+'</p>'}).join(''):'<span class="metric-sub">No relevant passage was identified in the extracted filing text.</span>';
  const headers=['Research dimension',...records.map(r=>escapeHtml(r.company.name))];
  const rows=[
   ['Business model',...records.map(r=>cell(get(r,'businessModel')))],
