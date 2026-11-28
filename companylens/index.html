@@ -424,8 +424,8 @@ function analystAnswer(q){
 function askSuggestion(q){$('#chat-input').value=q;$('#chat-form').requestSubmit()}
 $('#chat-form').addEventListener('submit',e=>{e.preventDefault();const input=$('#chat-input'),q=input.value.trim();if(!q)return;addMessage(q,'user');input.value='';askCompanyLensAI(q)});
 $('#feedback-form').addEventListener('submit',async e=>{e.preventDefault();const button=$('#feedback-submit'),status=$('#feedback-status');button.disabled=true;button.textContent='Sending…';status.textContent='Submitting your feedback…';try{const response=await fetch('/api/companylens/feedback',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({category:$('#feedback-category').value,rating:$('#feedback-rating').value||null,message:$('#feedback-message').value.trim(),email:$('#feedback-email').value.trim()||null,website:$('#feedback-website').value})});const data=await response.json();if(!response.ok)throw new Error(data.error||'Feedback could not be submitted.');status.textContent='Thank you. Your feedback has been received.';$('#feedback-form').reset()}catch(error){status.textContent=error.message}finally{button.disabled=false;button.textContent='Send feedback'}});
-$('#sec-search-button').addEventListener('click',searchSecDirectory);
-$('#sec-search-input').addEventListener('keydown',e=>{if(e.key==='Enter')searchSecDirectory()});
+
+
 renderSelector();renderReport();
 </script>
 </body></html>
