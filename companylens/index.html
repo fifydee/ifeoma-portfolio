@@ -342,7 +342,9 @@ async function askCompanyLensAI(question){
   const response=await fetch('/api/companylens/analyze',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({mode:'question',question,companies:chosen,research:latestResearchById,metrics:liveFactsById,priorAnalysis:latestAIAnalysis})});
   const payload=await response.json();if(!response.ok)throw new Error(payload.error||'Analyst request failed.');
   latestAIAnalysis=payload.analysis;pending.remove();addMessage(payload.analysis.answer||payload.analysis.executiveSummary||'No answer was returned.','assistant');
-  if(payload.sources?.length){const sourceBox=secEl('div','message assistant');sourceBox.innerHTML='<strong>Research sources</strong><br>'+payload.sources.slice(0,8).map(s=>'<a href="'+escapeHtml(s.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(s.title||s.url)+'</a>').join('<br>');$('#chat-messages').append(sourceBox)}
+  const answerSources=(payload.answerSources||[]).filter(s=>s.url&&/^https:\/\//i.test(s.url));
+  const displayedSources=answerSources.length?answerSources:((payload.sources||[]).filter(s=>s.url&&/^https:\/\//i.test(s.url)).slice(0,8));
+  if(displayedSources.length){const sourceBox=secEl('div','message assistant');sourceBox.innerHTML='<strong>Sources for this answer</strong><ul class="source-citation-list">'+displayedSources.map(s=>'<li><a href="'+escapeHtml(s.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(s.title||s.url)+'</a>'+(s.company?' · '+escapeHtml(s.company):'')+(s.reportDate?' · reporting period '+escapeHtml(s.reportDate):'')+'</li>').join('')+'</ul>';$('#chat-messages').append(sourceBox)}
  }catch(error){pending.remove();addMessage('I could not complete that research request: '+error.message,'assistant')}
  finally{analystBusy=false;if(send){send.disabled=false;send.textContent='Ask ↗'}}
 }
