@@ -13,7 +13,7 @@
 @media(max-width:900px){.topnav{display:none}.overview-grid{grid-template-columns:1fr 1fr}.overview-grid .insight-panel{grid-column:1/-1}.company-cards{grid-template-columns:1fr}.analyst-layout{grid-template-columns:1fr}.lower-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.topbar{height:60px}.top-actions .quiet-btn{display:none}.hero{padding-top:45px;padding-bottom:34px}.hero h1{letter-spacing:-1.4px}.hero-foot{flex-wrap:wrap;line-height:1.8}.workspace{padding-top:20px}.company-chip{min-width:calc(50% - 6px);flex:1}.add-company{flex:1;justify-content:center}.run-btn{width:100%;margin-top:2px}.report-head{align-items:flex-start;flex-direction:column}.report-actions{width:100%}.report-actions button{flex:1}.overview-grid{grid-template-columns:1fr}.overview-grid .insight-panel{grid-column:auto}.tabs{margin-right:-18px}.tab{padding:11px 10px}.panel{padding:15px}.swot-grid{grid-template-columns:1fr 1fr}.disclosure,.footer{flex-direction:column}.footer{gap:10px;align-items:flex-start}.chat-panel{min-height:540px}.message{max-width:96%}}
 @media print{.topbar,.workspace,.report-actions,.tabs,.chat-input-row,.suggestions,.feedback-row,.footer{display:none!important}body{background:white}.hero{padding:20px;background:white;color:#172338}.hero h1{font-size:25px;color:#172338}.hero h1 em{color:#3278d4}.hero-copy,.hero-foot{color:#65758b}.content{padding:15px}.tab-panel{display:block!important;break-inside:avoid}.panel,.company-card{break-inside:avoid;box-shadow:none}.disclosure{display:flex}}
-</style>
+.evidence-findings{padding-left:18px;margin:10px 0}.evidence-findings li{margin:10px 0;line-height:1.55}.evidence-findings .source-status{display:inline-block;margin-left:8px;font-size:9px}.ai-caveats{margin-top:16px}.ai-caveats li{margin:7px 0}.ai-caveats a{color:var(--blue);text-decoration:underline}\n</style>
 </head>
 <body>
 <div class="shell">
@@ -35,7 +35,7 @@
 </section>
 <main class="wrap content" id="report">
 <div class="report-head"><div><div class="report-overline">COMPARATIVE INTELLIGENCE BRIEF · EVIDENCE-LED REPORT</div><h2 id="report-title">Your company comparison</h2><div class="report-sub" id="report-sub">Select companies and generate a report to retrieve reported financial facts and source references</div></div><div class="report-actions"><button class="outline-btn" onclick="window.print()">↓ Export PDF</button><button class="outline-btn" onclick="toast('Report saving is not available yet. Use Export PDF to keep a copy of this report.')">＋ Save report</button></div></div>
-<div class="tabs" role="tablist" aria-label="Report sections">
+<div id="ai-report-status" class="brief-copy" style="margin:10px 0" aria-live="polite">Generate a comparison to retrieve filing evidence and build the AI-assisted strategic assessment.</div>\n<div class="tabs" role="tablist" aria-label="Report sections">
 <button class="tab active" data-tab="overview">Executive brief</button><button class="tab" data-tab="profiles">Company profiles</button><button class="tab" data-tab="financials">Financials</button><button class="tab" data-tab="position">Competitive position</button><button class="tab" data-tab="swot">SWOT analysis</button><button class="tab" data-tab="innovation">Innovation & risk</button><button class="tab" data-tab="analyst">AI analyst</button><button class="tab" data-tab="sources">Sources & method</button>
 </div>
 <section class="tab-panel active" id="tab-overview">
@@ -58,8 +58,8 @@
 <section class="tab-panel" id="tab-innovation"><div class="grid overview-grid" id="innovation-cards"></div><div class="panel table-panel"><div class="panel-kicker">Risk register</div><h3>Questions a serious analyst should investigate</h3><div class="table-scroll"><table><thead><tr><th>Risk dimension</th><th>Evidence to examine</th><th>Comparison lens</th></tr></thead><tbody><tr><td>Customer concentration</td><td>Major customer disclosures, segment notes</td><td>Revenue dependency and bargaining power</td></tr><tr><td>Supply chain</td><td>Supplier dependencies, geographic exposure</td><td>Resilience and operational continuity</td></tr><tr><td>Regulatory</td><td>Risk factors, legal proceedings, policy changes</td><td>Jurisdiction and business-model exposure</td></tr><tr><td>Capital intensity</td><td>Capex, cash flow, debt maturities</td><td>Investment burden and flexibility</td></tr><tr><td>Technology shifts</td><td>R&D disclosures, product roadmap, patents</td><td>Disruption risk and innovation pace</td></tr></tbody></table></div></div></section>
 <section class="tab-panel" id="tab-analyst">
 <div class="analyst-layout" id="analyst">
-<div class="chat-panel"><div class="chat-head"><div class="analyst-id"><span class="analyst-icon">CL</span><div><strong>CompanyLens Comparison Analyst</strong><small>Context-aware research assistant · Limited preview</small></div></div><span class="source-status">LIMITED PREVIEW</span></div><div class="chat-messages" id="chat-messages"><div class="message assistant">I'm your CompanyLens analyst. Ask me to interpret the comparison, explain a metric or identify what evidence we should examine next. This analyst preview uses predefined responses. It is not yet connected to a live AI model or the retrieved filing data.<small>COMPANYLENS · LIMITED ANALYST PREVIEW</small></div></div><div class="suggestions"><button class="suggestion" onclick="askSuggestion('What are the most important differences between these companies?')">What are the biggest differences?</button><button class="suggestion" onclick="askSuggestion('Why can revenue size be misleading when comparing companies?')">Why can revenue be misleading?</button><button class="suggestion" onclick="askSuggestion('What filings should I read to verify this comparison?')">Which filings should I read?</button></div><form class="chat-input-row" id="chat-form"><input id="chat-input" placeholder="Ask a question about this comparison…" autocomplete="off"><button class="send-btn" type="submit">Ask ↗</button></form></div>
-<aside class="side-note"><h3>Analyst's working principles</h3><p>The production analyst will answer from the selected companies' filings and cited evidence — not from an ungrounded general response.</p><ul><li>Show source references beside material claims.</li><li>Separate reported facts from derived metrics.</li><li>Call out missing or conflicting disclosures.</li><li>Explain uncertainty and reporting-period differences.</li><li>Decline to invent figures where evidence is absent.</li></ul><div class="source-warning" style="margin-top:15px">Analyst limitation: responses currently use predefined explanations and do not yet interpret retrieved company filings.</div></aside>
+<div class="chat-panel"><div class="chat-head"><div class="analyst-id"><span class="analyst-icon">CL</span><div><strong>CompanyLens Comparison Analyst</strong><small>Evidence-grounded research assistant · web research enabled</small></div></div><span class="source-status">AI RESEARCH</span></div><div class="chat-messages" id="chat-messages"><div class="message assistant">I'm your CompanyLens analyst. Generate a comparison first, then ask questions about the companies. I will use retrieved filing evidence and current research sources, and identify where evidence is incomplete.<small>COMPANYLENS · EVIDENCE-LED ANALYSIS</small></div></div><div class="suggestions"><button class="suggestion" onclick="askSuggestion('What are the most important differences between these companies?')">What are the biggest differences?</button><button class="suggestion" onclick="askSuggestion('Why can revenue size be misleading when comparing companies?')">Why can revenue be misleading?</button><button class="suggestion" onclick="askSuggestion('What filings should I read to verify this comparison?')">Which filings should I read?</button></div><form class="chat-input-row" id="chat-form"><input id="chat-input" placeholder="Ask a question about this comparison…" autocomplete="off"><button class="send-btn" type="submit">Ask ↗</button></form></div>
+<aside class="side-note"><h3>Analyst's working principles</h3><p>The production analyst will answer from the selected companies' filings and cited evidence — not from an ungrounded general response.</p><ul><li>Show source references beside material claims.</li><li>Separate reported facts from derived metrics.</li><li>Call out missing or conflicting disclosures.</li><li>Explain uncertainty and reporting-period differences.</li><li>Decline to invent figures where evidence is absent.</li></ul><div class="source-warning" style="margin-top:15px">AI analysis requires the OPENAI_API_KEY secret in Cloudflare Pages Production. API keys remain server-side and are never exposed in the browser.</div></aside>
 </div></section>
 <section class="tab-panel" id="tab-sources">
 <div class="source-warning"><strong>Research preview:</strong> This section identifies source coverage and methodology. Live SEC retrieval is available for supported US issuers when the SEC contact identity is configured. Retrieved facts are shown with their reporting period, filing date and source reference.</div>
@@ -141,6 +141,9 @@ async function loadSecFacts(item){
  }catch(err){box.innerHTML='';box.append(secEl('div','source-warning',err.message))}
 }
 let liveFactsById={};
+let latestResearchById={};
+let latestAIAnalysis=null;
+let analystBusy=false;
 function moneyBillions(v){
  if(!v)return '—';
  if(v.unit!=='USD')return Number(v.value).toLocaleString()+' '+v.unit;
@@ -166,12 +169,19 @@ function generateLiveComparison(){
    const data=await response.json();
    if(!response.ok)throw new Error(company.ticker+': '+(data.error||'Annual filing research unavailable'));
    return [company.id,data];
-  })).then(researchEntries=>{
-   renderStrategicResearch(Object.fromEntries(researchEntries));
-   $('#report-sub').textContent='SEC XBRL financial facts and annual filing evidence retrieved · '+new Date().toLocaleString();
+  })).then(async researchEntries=>{
+   latestResearchById=Object.fromEntries(researchEntries);
+   renderStrategicResearch(latestResearchById);
+   $('#report-sub').textContent='Annual filing evidence retrieved · generating AI research analysis…';
+   const aiResponse=await fetch('/api/companylens/analyze',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({mode:'report',companies:chosen,research:latestResearchById,metrics:liveFactsById})});
+   const aiPayload=await aiResponse.json();
+   if(!aiResponse.ok)throw new Error(aiPayload.error||'AI analysis could not be generated.');
+   latestAIAnalysis=aiPayload.analysis;
+   renderAIAnalysis(latestAIAnalysis,aiPayload.sources||[]);
+   $('#report-sub').textContent='SEC filing evidence and AI-assisted comparative analysis retrieved · '+new Date().toLocaleString()+' · model '+aiPayload.model;
   }).catch(err=>{
-   renderStrategicResearchUnavailable(chosen,err.message);
-   $('#report-sub').textContent='Financial facts retrieved; strategic filing research could not be completed: '+err.message;
+   $('#ai-report-status').textContent='AI analysis is not available: '+err.message;
+   $('#report-sub').textContent='Financial facts and filing excerpts retrieved; AI analysis needs configuration or retry.';
   });
  }).catch(err=>{
   toast(err.message);
@@ -275,6 +285,34 @@ function renderStrategicResearch(research){
  const methodology=records.map(r=>escapeHtml(r.company.name)+': '+escapeHtml(r.data.methodology)).join(' ');
  $('#executive-insight').innerHTML+='<p><strong>Strategic evidence:</strong> Annual filings were retrieved for '+records.length+' of '+vals.length+' issuers. '+methodology+'</p>';
 }
+function sourceLinks(urls){return (Array.isArray(urls)?urls:[]).filter(url=>typeof url==='string'&&/^https:\/\//i.test(url)).map(url=>'<a href="'+escapeHtml(url)+'" target="_blank" rel="noopener noreferrer">Source ↗</a>').join(' · ')}
+function findingList(items){if(!Array.isArray(items)||!items.length)return '<p class="metric-sub">No sufficiently supported findings were returned.</p>';return '<ul class="evidence-findings">'+items.map(item=>'<li><strong>'+escapeHtml(item.claim||'')+'</strong><span class="source-status">'+escapeHtml((item.classification||'analyst_interpretation').replaceAll('_',' '))+'</span>'+(item.whyItMatters?'<p class="brief-copy">'+escapeHtml(item.whyItMatters)+'</p>':'')+'<div class="metric-sub">'+sourceLinks(item.sourceUrls)+'</div></li>').join('')+'</ul>'}
+function renderAIAnalysis(analysis,sources){
+ const status=$('#ai-report-status');if(status)status.textContent='AI research analysis generated from retrieved annual filings and additional web research. Each finding identifies its evidence classification and available sources.';
+ $('#position-table').innerHTML='<div class="panel-kicker">AI-ASSISTED COMPARATIVE ANALYSIS</div>'+(analysis.competitive||[]).map(item=>'<article class="company-card"><h3>'+escapeHtml(item.dimension)+'</h3><p class="brief-copy">'+escapeHtml(item.comparison)+'</p>'+findingList(item.findings)+'</article>').join('')+'<p class="metric-sub">Analysis is not a market-share ranking. Review source links and reporting dates before drawing conclusions.</p>';
+ $('#position-ranks').innerHTML='<div class="brief-copy">'+escapeHtml(analysis.executiveSummary||'No executive synthesis returned.')+'</div>';
+ $('#swot-cards').innerHTML=(analysis.swot||[]).map(item=>'<article class="company-card"><h3>'+escapeHtml(item.company)+'</h3><div class="swot-grid"><div class="swot-cell strength"><h4>Strengths</h4>'+findingList(item.strengths)+'</div><div class="swot-cell weak"><h4>Weaknesses / exposures</h4>'+findingList(item.weaknesses)+'</div><div class="swot-cell opp"><h4>Opportunities</h4>'+findingList(item.opportunities)+'</div><div class="swot-cell threat"><h4>Threats</h4>'+findingList(item.threats)+'</div></div></article>').join('')||'<div class="empty-state">No supported SWOT findings were returned.</div>';
+ $('#innovation-cards').innerHTML=(analysis.innovationRisk||[]).map(item=>'<article class="panel"><div class="panel-kicker">AI-ASSISTED · EVIDENCE-LINKED</div><h3>'+escapeHtml(item.company)+'</h3><strong>Innovation and technology</strong>'+findingList(item.innovation)+'<strong>Risk and execution exposure</strong>'+findingList(item.risks)+'</article>').join('')||'<div class="empty-state">No supported innovation or risk findings were returned.</div>';
+ const notes=(analysis.caveats||[]).map(x=>'<li>'+escapeHtml(x)+'</li>').join('');
+ const sourceList=(sources||[]).map(s=>'<li><a href="'+escapeHtml(s.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(s.title||s.url)+'</a> <span class="metric-sub">'+escapeHtml(s.sourceType||'source')+'</span></li>').join('');
+ let root=$('#tab-innovation').querySelector('.ai-caveats');if(root)root.remove();
+ root=document.createElement('div');root.className='panel ai-caveats';root.innerHTML='<div class="panel-kicker">RESEARCH QUALIFICATIONS</div><ul>'+notes+'</ul><h3>Additional research sources</h3><ul>'+sourceList+'</ul>';$('#tab-innovation').append(root);
+ $('#executive-insight').innerHTML='<p>'+escapeHtml(analysis.executiveSummary||'')+'</p>';
+}
+async function askCompanyLensAI(question){
+ if(analystBusy)return;
+ if(!Object.keys(latestResearchById).length){addMessage('Generate a comparison first so I can use the selected companies’ retrieved filing evidence.','assistant');return}
+ analystBusy=true;const send=$('#chat-form button[type="submit"]');if(send){send.disabled=true;send.textContent='Researching…'}
+ const pending=secEl('div','message assistant','Reviewing filing evidence and researching current sources…');$('#chat-messages').append(pending);
+ try{
+  const chosen=selected.map(company);
+  const response=await fetch('/api/companylens/analyze',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({mode:'question',question,companies:chosen,research:latestResearchById,metrics:liveFactsById,priorAnalysis:latestAIAnalysis})});
+  const payload=await response.json();if(!response.ok)throw new Error(payload.error||'Analyst request failed.');
+  latestAIAnalysis=payload.analysis;pending.remove();addMessage(payload.analysis.answer||payload.analysis.executiveSummary||'No answer was returned.','assistant');
+  if(payload.sources?.length){const sourceBox=secEl('div','message assistant');sourceBox.innerHTML='<strong>Research sources</strong><br>'+payload.sources.slice(0,8).map(s=>'<a href="'+escapeHtml(s.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(s.title||s.url)+'</a>').join('<br>');$('#chat-messages').append(sourceBox)}
+ }catch(error){pending.remove();addMessage('I could not complete that research request: '+error.message,'assistant')}
+ finally{analystBusy=false;if(send){send.disabled=false;send.textContent='Ask ↗'}}
+}
 function renderSelector(){
  const row=$('#company-row');row.innerHTML='';
  selected.forEach(id=>{const c=company(id);if(!c)return;const chip=document.createElement('div');chip.className='company-chip';
@@ -338,7 +376,7 @@ function switchTab(name){document.querySelectorAll('.tab').forEach(b=>b.classLis
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3600)}
 function feedback(v){$('#feedback-status').textContent=v==='yes'?'Thanks — feedback noted in this session.':'Thanks — improvement feedback noted in this session.';toast('Feedback is only held in this browser session; it has not been submitted.')}
-function addMessage(text,who){const m=document.createElement('div');m.className='message '+who;m.textContent=text;if(who==='assistant'){const s=document.createElement('small');s.textContent='LIMITED PREVIEW · NOT LIVE AI';m.append(s)}$('#chat-messages').append(m);$('#chat-messages').scrollTop=$('#chat-messages').scrollHeight}
+function addMessage(text,who){const m=document.createElement('div');m.className='message '+who;m.textContent=text;if(who==='assistant'){const s=document.createElement('small');s.textContent='AI-ASSISTED · SOURCE-GROUNDED';m.append(s)}$('#chat-messages').append(m);$('#chat-messages').scrollTop=$('#chat-messages').scrollHeight}
 function analystAnswer(q){
  const lower=q.toLowerCase(), vals=selected.map(company);
  if(lower.includes('filing')||lower.includes('source')||lower.includes('verify'))return 'To verify a real comparison, start with each issuer’s latest annual report (10-K for US domestic issuers), latest quarterly filing where available, earnings release and investor-relations presentation. Then align fiscal year-end, currency, units and segment definitions. For US issuers, SEC EDGAR is a primary filing source. For other markets, use the relevant exchange or national regulator. The report should link each material figure to its filing, reporting period and source reference.';
@@ -349,7 +387,7 @@ function analystAnswer(q){
  return 'A careful analyst would answer that by checking the latest annual and quarterly filings, segment disclosures, management commentary and risk factors for each selected issuer. The comparison should identify the same reporting periods, comparable definitions and source documents. The financial retrieval service can provide source facts, but this analyst has not yet been connected to a live AI model for filing-grounded interpretation. Try asking about revenue interpretation, workforce definitions or which filings to inspect.';
 }
 function askSuggestion(q){$('#chat-input').value=q;$('#chat-form').requestSubmit()}
-$('#chat-form').addEventListener('submit',e=>{e.preventDefault();const input=$('#chat-input'),q=input.value.trim();if(!q)return;addMessage(q,'user');input.value='';setTimeout(()=>addMessage(analystAnswer(q),'assistant'),180)});
+$('#chat-form').addEventListener('submit',e=>{e.preventDefault();const input=$('#chat-input'),q=input.value.trim();if(!q)return;addMessage(q,'user');input.value='';askCompanyLensAI(q)});
 $('#sec-search-button').addEventListener('click',searchSecDirectory);
 $('#sec-search-input').addEventListener('keydown',e=>{if(e.key==='Enter')searchSecDirectory()});
 renderSelector();renderReport();
