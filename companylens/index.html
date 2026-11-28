@@ -82,6 +82,21 @@
 <div class="method-footnote"><strong>Evidence labels:</strong> Reported = stated in a source; Derived = calculated from reported data; Interpretation = an evidence-based explanation; Hypothesis = a possibility that needs further verification.</div>
 </div>
 </section>
+<section class="panel table-panel beta-feedback" id="feedback">
+<div class="panel-kicker">HELP SHAPE COMPANYLENS</div><h3>Share your feedback</h3>
+<p class="brief-copy">Trying CompanyLens? Tell us what worked, what was confusing, or what you think should improve. Feedback is reviewed to guide the next version. Please do not include passwords or sensitive personal information.</p>
+<form id="feedback-form" class="feedback-form">
+<div class="feedback-fields">
+<label>What is your feedback about?
+<select id="feedback-category" required><option value="general">General feedback</option><option value="positive">Something worked well</option><option value="accuracy">Incorrect or missing information</option><option value="usability">Difficult to use</option><option value="feature">Feature suggestion</option><option value="bug">Something is not working</option></select></label>
+<label>How would you rate this experience? <span class="optional">(optional)</span>
+<select id="feedback-rating"><option value="">Choose a rating</option><option value="5">5 — Excellent</option><option value="4">4 — Good</option><option value="3">3 — Okay</option><option value="2">2 — Poor</option><option value="1">1 — Very poor</option></select></label>
+</div>
+<label>Your feedback<textarea id="feedback-message" rows="4" maxlength="3000" required placeholder="Tell us what you noticed. If reporting a data issue, include the company and the section where you found it."></textarea></label>
+<label>Email address <span class="optional">(optional, only if you would like a response)</span><input id="feedback-email" type="email" maxlength="200" placeholder="you@example.com"></label>
+<input id="feedback-website" class="feedback-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="run-btn" type="submit" id="feedback-submit">Send feedback</button><span id="feedback-status" class="brief-copy" role="status" aria-live="polite"></span>
+</form></section>
 <div class="disclosure"><span>COMPANYLENS · EVIDENCE-LED COMPANY RESEARCH</span><span>Reported figures are attributed to their filings. Derived metrics and analyst interpretation are identified separately. Not investment advice.</span></div>
 </main>
 <footer class="footer"><strong>CompanyLens</strong><span>See the companies behind the numbers.</span><span>Research, made clearer.</span></footer>
@@ -384,7 +399,7 @@ function renderReport(){
 function switchTab(name){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.id==='tab-'+name));}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3600)}
-function feedback(v){$('#feedback-status').textContent=v==='yes'?'Thanks — feedback noted in this session.':'Thanks — improvement feedback noted in this session.';toast('Feedback is only held in this browser session; it has not been submitted.')}
+function feedback(v){$('#feedback-category').value=v==='yes'?'positive':'improvement';$('#feedback-form').scrollIntoView({behavior:'smooth',block:'center'});}
 function addMessage(text,who){const m=document.createElement('div');m.className='message '+who;m.textContent=text;if(who==='assistant'){const s=document.createElement('small');s.textContent='AI-ASSISTED · SOURCE-GROUNDED';m.append(s)}$('#chat-messages').append(m);$('#chat-messages').scrollTop=$('#chat-messages').scrollHeight}
 function analystAnswer(q){
  const lower=q.toLowerCase(), vals=selected.map(company);
@@ -397,6 +412,7 @@ function analystAnswer(q){
 }
 function askSuggestion(q){$('#chat-input').value=q;$('#chat-form').requestSubmit()}
 $('#chat-form').addEventListener('submit',e=>{e.preventDefault();const input=$('#chat-input'),q=input.value.trim();if(!q)return;addMessage(q,'user');input.value='';askCompanyLensAI(q)});
+$('#feedback-form').addEventListener('submit',async e=>{e.preventDefault();const button=$('#feedback-submit'),status=$('#feedback-status');button.disabled=true;button.textContent='Sending…';status.textContent='Submitting your feedback…';try{const response=await fetch('/api/companylens/feedback',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({category:$('#feedback-category').value,rating:$('#feedback-rating').value||null,message:$('#feedback-message').value.trim(),email:$('#feedback-email').value.trim()||null,website:$('#feedback-website').value})});const data=await response.json();if(!response.ok)throw new Error(data.error||'Feedback could not be submitted.');status.textContent='Thank you. Your feedback has been received.';$('#feedback-form').reset()}catch(error){status.textContent=error.message}finally{button.disabled=false;button.textContent='Send feedback'}});
 $('#sec-search-button').addEventListener('click',searchSecDirectory);
 $('#sec-search-input').addEventListener('keydown',e=>{if(e.key==='Enter')searchSecDirectory()});
 renderSelector();renderReport();
