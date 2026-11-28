@@ -314,7 +314,7 @@ function renderStrategicResearch(research){
  const methodology=records.map(r=>escapeHtml(r.company.name)+': '+escapeHtml(r.data.methodology)).join(' ');
  renderAtAGlance(null);
 }
-function sourceLinks(urls){return (Array.isArray(urls)?urls:[]).filter(url=>typeof url==='string'&&/^https:\/\//i.test(url)).map(url=>'<a href="'+escapeHtml(url)+'" target="_blank" rel="noopener noreferrer">Source ↗</a>').join(' · ')}
+function sourceLinks(urls){return (Array.isArray(urls)?urls:[]).filter(url=>typeof url==='string'&&/^https:\/\//i.test(url)).map(url=>{let label='Open source';try{label=new URL(url).hostname.replace(/^www\\./,'')}catch{}return '<a href="'+escapeHtml(url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(label)+' ↗</a>'}).join(' · ')}
 function findingList(items){if(!Array.isArray(items)||!items.length)return '<p class="metric-sub">No sufficiently supported findings were returned.</p>';return '<ul class="evidence-findings">'+items.map(item=>'<li><strong>'+escapeHtml(item.claim||'')+'</strong><span class="source-status">'+escapeHtml((item.classification||'analyst_interpretation').replaceAll('_',' '))+'</span>'+(item.whyItMatters?'<p class="brief-copy">'+escapeHtml(item.whyItMatters)+'</p>':'')+'<div class="metric-sub">'+sourceLinks(item.sourceUrls)+'</div></li>').join('')+'</ul>'}
 function renderAIAnalysis(analysis,sources){
  const status=$('#ai-report-status');if(status)status.textContent='AI research generated from selected annual filings and cited external sources. Claims are labelled by evidence type.';
