@@ -296,6 +296,15 @@ function renderStrategicResearch(research){
   const s=get(r,'businessModel').slice(0,2), w=get(r,'risks').slice(0,2), o=get(r,'strategy').slice(0,2), t=get(r,'competition').slice(0,2);
   return '<article class="company-card"><div class="company-card-head"><div><h3>'+escapeHtml(r.company.name)+'</h3><small>Filing-grounded SWOT signals · '+escapeHtml(r.data.filing.reportDate||'period not supplied')+'</small></div></div><div class="swot-grid"><div class="swot-cell strength"><h4>Strength signals</h4>'+cell(s)+'</div><div class="swot-cell weak"><h4>Weakness / exposure signals</h4>'+cell(w)+'</div><div class="swot-cell opp"><h4>Opportunity signals</h4>'+cell(o)+'</div><div class="swot-cell threat"><h4>Threat signals</h4>'+cell(t)+'</div></div><p class="metric-sub">These are analyst-organised filing signals, not definitive SWOT verdicts.</p>'+link(r)+'</article>';
  }).join('');
+ const workforceCards=records.map(r=>{
+  const items=get(r,'workforce');
+  return '<article class="company-card"><h3>'+escapeHtml(r.company.name)+'</h3>'+(items.length?items.slice(0,5).map(x=>'<p class="brief-copy">'+escapeHtml(String(x).replace(/^[“”"'\s]+|[“”"'\s]+$/g,''))+'</p>').join(''):'<p class="brief-copy">No clear employee-count disclosure was identified in the extracted annual filing text. The analyst must not estimate a headcount without another cited source.</p>')+'<p class="metric-sub">'+link(r)+'</p></article>';
+ }).join('');
+ const profileRoot=$('#profile-cards');
+ const oldWorkforce=profileRoot.querySelector('.workforce-disclosures');if(oldWorkforce)oldWorkforce.remove();
+ const workforcePanel=document.createElement('div');workforcePanel.className='panel table-panel workforce-disclosures';
+ workforcePanel.innerHTML='<div class="panel-kicker">WORKFORCE & OPERATIONS</div><h3>What the annual filings disclose about employees</h3><p class="brief-copy">These are filing passages, not automatically comparable headcount figures. The analyst checks the date and definition before making a ranking.</p><div class="company-cards">'+workforceCards+'</div>';
+ profileRoot.append(workforcePanel);
  $('#innovation-cards').innerHTML=records.map(r=>{
   const innovation=get(r,'innovation'), strategy=get(r,'strategy'), risks=get(r,'risks');
   return '<article class="panel"><div class="panel-kicker">'+escapeHtml(r.company.ticker)+' · ANNUAL FILING EVIDENCE</div><h3>'+escapeHtml(r.company.name)+'</h3><strong>Technology and innovation disclosures</strong>'+cell(innovation)+'<strong>Strategic investment and execution</strong>'+cell(strategy.slice(0,3))+'<strong>Related execution risks</strong>'+cell(risks.slice(0,3))+'<p class="metric-sub">'+link(r)+'</p></article>';
