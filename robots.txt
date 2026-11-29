@@ -1,4 +1,12 @@
 User-agent: *
 Allow: /
 
+# Allow OpenAI search crawler so public pages can be considered for ChatGPT Search.
+User-agent: OAI-SearchBot
+Allow: /
+
+# Search visibility and model-training access are separate controls.
+User-agent: GPTBot
+Disallow: /
+
 Sitemap: https://ifeoma-portfolio.pages.dev/sitemap.xml
