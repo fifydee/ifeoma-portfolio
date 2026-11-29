@@ -390,3 +390,17 @@
  .note-takeaways{padding:20px!important}
  .note-takeaways ul{grid-template-columns:1fr!important;gap:12px}
 }
+
+/* CompanyLens Field Note: product-led editorial imagery and clear project CTA */
+.note-inline-figure{margin:30px 0 34px;padding:0}
+.note-inline-figure img{display:block;width:100%;height:auto;max-height:360px;object-fit:contain;background:#101827;border-radius:14px;padding:12px;box-sizing:border-box}
+.note-inline-figure figcaption{margin:9px 2px 0;color:#82776d;font-size:12px;line-height:1.5}
+.note-inline-link{color:#9e4f39;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;font-weight:700}
+.note-project-cta{margin:42px 0 16px;padding:34px 38px;border-radius:18px;background:#101827;color:#f7f5f1}
+.note-project-cta .eyebrow{margin:0 0 12px;color:#91baff;font:700 11px "DM Sans",sans-serif;letter-spacing:1.8px}
+.note-project-cta h2{margin:0 0 12px!important;padding:0!important;border:0!important;color:#fff!important;font:600 clamp(27px,3vw,36px)/1.15 "Playfair Display",serif!important}
+.note-project-cta p:not(.eyebrow){max-width:620px;margin:0 0 22px!important;color:#cbd5e2;line-height:1.65!important}
+.note-project-cta a{display:inline-flex;align-items:center;gap:12px;padding:13px 19px;border-radius:7px;background:#8bbcff;color:#102039!important;text-decoration:none!important;font:700 13px "DM Sans",sans-serif;transition:transform .2s ease,background .2s ease}
+.note-project-cta a:hover{transform:translateY(-2px);background:#b4d4ff}
+.note-project-cta a span{font-size:17px;line-height:1}
+@media(max-width:760px){.note-inline-figure{margin:24px 0}.note-inline-figure img{padding:7px;border-radius:10px}.note-project-cta{padding:25px 22px;margin:32px 0 10px}.note-project-cta a{width:100%;justify-content:center;box-sizing:border-box}}
