@@ -4,22 +4,28 @@
     "category": "Digital products",
     "year": "2026",
     "summary": "A free AI-assisted company comparison workspace that helps people compare public companies, understand their performance and explore the evidence behind the numbers.",
-    "featured": true,
-    "status": "Published",
-    "image": "companylens-preview.svg",
-    "demo": "https://companylens.pages.dev/",
     "context": "The idea came from my experience with secondary research. Comparing two or more companies often means moving between annual reports, 10-K filings, financial tables and different sources. I wanted a clearer place to bring the comparison together and make it easier to see what is similar, what is different and what deserves a closer look.",
     "approach": "I built a research workspace that retrieves available company disclosures, presents reported financial figures with their reporting periods and sources, and uses an AI analyst to help explain the evidence. The beta currently focuses on supported US SEC registrants.",
     "tools": "AI-assisted research, OpenAI API, SEC EDGAR company facts and filings, Cloudflare Pages Functions, HTML, CSS and JavaScript.",
     "outcome": "CompanyLens turns a multi-document research task into a structured side-by-side comparison with financial performance, company profiles, competitive analysis, SWOT observations, innovation and risk, source links and follow-up questions.",
-    "learning": "The project reinforced that a useful AI tool needs more than a model. It needs a clear problem, trustworthy source data, careful comparisons, visible limitations and a way for people to challenge the results."
+    "learning": "The project reinforced that a useful AI tool needs more than a model. It needs a clear problem, trustworthy source data, careful comparisons, visible limitations and a way for people to challenge the results.",
+    "image": "companylens-preview.svg",
+    "demo": "https://companylens.pages.dev/",
+    "featured": true,
+    "status": "Published"
   },
   {
-    "title": "A new project is on its way",
+    "title": "Small Hands, Big House",
     "category": "AI video",
     "year": "2026",
-    "summary": "This space is ready for the stories, experiments and digital things I make.",
-    "featured": false,
-    "status": "Draft"
+    "summary": "A cinematic AI short film exploring the quiet realities of child domestic labour through the story of a young girl whose promise of education is gradually replaced by household responsibilities. A story told through subtle performances, visual contrast and emotionally grounded storytelling.",
+    "context": "The project follows Ada, a young girl sent to live with a relative in the city with the promise of a better education. A year later, while another child her age attends to her studies, Ada finds herself absorbed in the routines of the household. The film explores the contrast between childhood expectations and forgotten promises.",
+    "approach": "I developed the story around visual storytelling rather than heavy dialogue, using carefully composed scenes, character expressions and environmental contrasts to communicate emotion. Character and location references were established to maintain continuity, while each scene was planned with a distinct cinematic purpose.",
+    "tools": "Google Flow: AI video generation and scene creation.\n\nChatGPT AI image generation: Character references, environment design and visual development.\n\nPrompt engineering: Detailed shot descriptions, camera direction, lighting and character continuity.\n\nCinematic storytelling: Shot planning, visual contrast, pacing and sound design.",
+    "outcome": "The result was a cinematic, emotionally engaging AI short film that brings an important social issue to life through compelling visual storytelling. The project demonstrates how AI filmmaking can combine creative direction, consistent character design and cinematic production techniques to create meaningful, story-driven content.",
+    "learning": "This project strengthened my understanding of using AI tools to tell emotionally engaging stories. It reinforced the importance of consistent character design, detailed visual direction and thoughtful scene composition in creating a cohesive short film that connects with its audience.",
+    "image": "/uploads/small-hands-big-house.png",
+    "video": "https://vimeo.com/1251096279#t=0",
+    "featured": true
   }
 ]
