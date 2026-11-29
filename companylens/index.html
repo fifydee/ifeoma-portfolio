@@ -18,7 +18,7 @@
 #position-table table th,#position-table table td{text-align:left;vertical-align:top;white-space:normal;line-height:1.65}#position-table table td{font-size:12px;min-width:180px;padding:15px}.swot-cell{padding:16px;min-height:140px}.swot-cell h4{font:700 13px var(--display);letter-spacing:.2px;margin-bottom:10px}.swot-cell p,.swot-cell li{font-size:12px;line-height:1.7}.swot-grid{gap:10px}.company-card h3{font-size:16px}.company-card p,.brief-copy{font-size:12px;line-height:1.75}.evidence-findings li{font-size:12px;line-height:1.75;margin:12px 0}.evidence-findings li strong{font-size:12px}.glance-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:9px;margin-top:12px}.glance-company{border:1px solid var(--line);background:#f9fbfe;border-radius:5px;padding:13px}.glance-company h4{font:700 13px var(--display);margin:0 0 10px}.glance-metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px}.glance-metrics strong{display:block;font:700 16px var(--display);color:#18365b}.glance-metrics small{font-size:10px;color:#718096}.glance-company p{font-size:10px;color:#718096;line-height:1.5;margin:9px 0 0}.glance-summary{font-size:12px;line-height:1.75;color:#344b68}@media(max-width:700px){.swot-grid{grid-template-columns:1fr 1fr}}
  .position-ai-section{border-top:1px solid var(--line);padding-top:13px;margin-top:13px}.position-ai-section h4{font:700 13px var(--display);color:#284766;margin:0 0 8px}.position-company-grid{grid-template-columns:1fr;gap:13px}.position-company{padding:20px}
 .report-status{margin:10px 0 16px;line-height:1.6}
-.workforce-disclosures .company-cards{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:16px}
+.workforce-disclosures .company-cards{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:16px}.workforce-disclosures .company-card{height:100%}
 .workforce-card{display:flex;flex-direction:column;min-width:0;padding:21px;height:100%;gap:13px}
 .workforce-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:13px;border-bottom:1px solid var(--line)}
 .workforce-card-head h3{font-size:15px;line-height:1.35;overflow-wrap:anywhere}
@@ -28,10 +28,21 @@
 .workforce-passage{margin:0;padding:12px 13px;border:1px solid #edf0f4;border-radius:5px;background:#fafbfd;color:#52647a;font-size:12px;line-height:1.75;overflow-wrap:anywhere}
 .workforce-empty{background:#f7f9fc;color:#78879a}
 .workforce-card-source{padding-top:10px;border-top:1px solid var(--line);font-size:11px}
+.workforce-table-wrap{margin-top:4px}.workforce-table{min-width:0;font-size:11px}
+.workforce-table th,.workforce-table td{padding:9px 10px;text-align:left;white-space:normal;line-height:1.5}
+.workforce-table th:last-child,.workforce-table td:last-child{text-align:right}
+.workforce-table td:first-child{font-weight:600}
 #tab-feedback .beta-feedback{margin-top:0}
 #tab-feedback.active{max-width:100%}
 @media(max-width:760px){.workforce-disclosures .company-cards{grid-template-columns:1fr}.workforce-card{padding:17px}}.position-company>h3{font:700 17px var(--display);margin:7px 0 15px}.swot-company{padding:20px}.swot-company>h3{font:700 17px var(--display);margin:7px 0 15px}.innovation-company{display:flex;flex-direction:column;gap:12px}.innovation-company h4{font:700 13px var(--display);color:#284766;margin:0 0 8px}.swot-cell{min-height:140px;padding:15px}.swot-cell h4{font:700 13px var(--display);letter-spacing:.2px;margin-bottom:10px}.evidence-findings li{font-size:12px;line-height:1.7;margin:11px 0}.evidence-findings li strong{font-size:12px;color:#253e5c} @media(max-width:700px){.position-ai-section{padding-top:10px}} 
 .methodology-panel{padding:22px}.methodology-panel>h3{font:700 19px var(--display);margin:8px 0 10px}.method-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}.method-grid article{background:#f7f9fc;border:1px solid var(--line);border-radius:5px;padding:16px}.method-grid h4{font:700 13px var(--display);color:#23476b;margin:0 0 8px}.method-grid p{font-size:12px;line-height:1.7;color:#53657a;margin:0}.method-footnote{margin-top:15px;padding:13px 15px;border-left:3px solid #4a82c5;background:#f1f5fb;font-size:11px;line-height:1.7;color:#4d6179}@media(max-width:700px){.method-grid{grid-template-columns:1fr}}
+/* Equal-width cards: company content must never determine card width */
+#financial-kpis,#innovation-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:stretch;gap:14px}
+#financial-kpis>.panel,#innovation-cards>.panel{width:100%;min-width:0;height:100%;display:flex;flex-direction:column}
+#financial-kpis>.panel .metric-compare{margin-top:auto;padding-top:14px}
+#innovation-cards>.panel{min-height:100%}
+#innovation-cards .brief-copy{overflow-wrap:anywhere}
+@media(max-width:760px){#financial-kpis,#innovation-cards{grid-template-columns:minmax(0,1fr)}}
 
 .beta-label{display:inline-flex;border:1px solid #9bbce0;color:#245b99;background:#edf4fc;border-radius:20px;padding:4px 9px;font:10px var(--mono)}.beta-feedback{margin-top:24px;padding:22px}.feedback-form{display:grid;gap:13px;margin-top:16px}.feedback-form label{display:grid;gap:6px;font-size:11px;font-weight:700;color:#344b68}.feedback-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.feedback-form input,.feedback-form select,.feedback-form textarea{width:100%;border:1px solid var(--line);border-radius:4px;padding:11px;background:#fff;color:var(--text);font:12px var(--sans)}.feedback-form textarea{resize:vertical;line-height:1.6}.feedback-form .optional{font-weight:400;color:#8794a5}.feedback-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important}@media(max-width:700px){.feedback-fields{grid-template-columns:1fr}}
 </style>
@@ -250,7 +261,7 @@ function renderLiveComparison(){
  $('#financial-table').innerHTML=table(['Reported metric',...vals.map(c=>c.name)],rows);
  $('#financial-kpis').innerHTML=entries.map(({company:c,data})=>{
   const rev=metricValue(data,'revenue'),op=metricValue(data,'operatingIncome'),net=metricValue(data,'netIncome');
-  return '<div class="panel"><div class="panel-kicker">'+c.ticker+' · SEC reported</div><h3>'+c.name+'</h3><div class="big-number">'+moneyBillions(rev)+'</div><div class="metric-sub">Revenue · period ended '+(rev?.fiscalPeriodEnd||'not available')+(rev?.status==='stale'?' · STALE OBSERVATION':'')+'</div><div class="metric-compare"><div><strong>'+moneyBillions(op)+'</strong><small>Operating income'+(op?.status==='stale'?' · stale':'')+'</small></div><div><strong>'+moneyBillions(net)+'</strong><small>Net income'+(net?.status==='stale'?' · stale':'')+'</small></div></div><div class="metric-sub">Filed '+(rev?.filedAt||'date unavailable')+'</div></div>';
+  return '<div class="panel financial-company-card"><div class="panel-kicker">'+c.ticker+' · SEC reported</div><h3>'+c.name+'</h3><div class="big-number">'+moneyBillions(rev)+'</div><div class="metric-sub">Revenue · period ended '+(rev?.fiscalPeriodEnd||'not available')+(rev?.status==='stale'?' · STALE OBSERVATION':'')+'</div><div class="metric-compare"><div><strong>'+moneyBillions(op)+'</strong><small>Operating income'+(op?.status==='stale'?' · stale':'')+'</small></div><div><strong>'+moneyBillions(net)+'</strong><small>Net income'+(net?.status==='stale'?' · stale':'')+'</small></div></div><div class="metric-sub">Filed '+(rev?.filedAt||'date unavailable')+'</div></div>';
  }).join('');
  const chartRows=entries.map(({company:c,data})=>{
   const rev=metricValue(data,'revenue'),op=metricValue(data,'operatingIncome');
@@ -314,7 +325,9 @@ function renderStrategicResearch(research){
  const workforceCards=records.map(r=>{
   const items=get(r,'workforce');
   const passages=items.length?items.slice(0,5).map(x=>'<p class="workforce-passage">'+escapeHtml(String(x).replace(/^[“”"'\s]+|[“”"'\s]+$/g,''))+'</p>').join(''):'<p class="workforce-passage workforce-empty">No clear employee-count disclosure was identified in the extracted annual filing text. CompanyLens will not estimate a headcount without another cited source.</p>';
-  return '<article class="company-card workforce-card"><div class="workforce-card-head"><div><h3>'+escapeHtml(r.company.name)+'</h3><span class="workforce-company-meta">'+escapeHtml(r.company.ticker||'Company')+' · annual filing</span></div><span class="workforce-evidence-label">FILING EVIDENCE</span></div><div class="workforce-card-body">'+passages+'</div><div class="workforce-card-source">'+link(r)+'</div></article>';
+  const rows=Array.isArray(r.data.workforceRows)?r.data.workforceRows:[];
+  const workforceTable=rows.length?'<div class="table-scroll workforce-table-wrap"><table class="workforce-table"><thead><tr><th>Location / measure</th><th>Reported disclosure</th></tr></thead><tbody>'+rows.map(row=>'<tr><td>'+escapeHtml(row.label)+'</td><td>'+escapeHtml(row.values.join(' · '))+'</td></tr>').join('')+'</tbody></table></div>':'';
+  return '<article class="company-card workforce-card"><div class="workforce-card-head"><div><h3>'+escapeHtml(r.company.name)+'</h3><span class="workforce-company-meta">'+escapeHtml(r.company.ticker||'Company')+' · annual filing</span></div><span class="workforce-evidence-label">FILING EVIDENCE</span></div><div class="workforce-card-body">'+passages+workforceTable+'</div><div class="workforce-card-source">'+link(r)+'</div></article>';
  }).join('');
  const profileRoot=$('#profile-cards');
  const workforceRoot=$('#workforce-panel-root');
