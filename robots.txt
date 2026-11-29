@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ifeoma-portfolio.pages.dev/sitemap.xml
