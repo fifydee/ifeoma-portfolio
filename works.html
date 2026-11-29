@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore AI videos, explainers, documentaries, product adverts, digital products and creative experiments by Ifeoma Degge.">
+  <meta name="theme-color" content="#F7F4EF">
+  <title>Selected Work | Ifeoma Degge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand-logo" href="index.html" aria-label="Ifeoma Degge home"><img src="ifeoma-degge-logo-transparent.png" alt="Ifeoma Degge"></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav id="main-navigation" aria-label="Main navigation">
+      <a href="index.html#services">What I do</a><a href="works.html" aria-current="page">Work</a><a href="index.html#about">About</a><a href="field-notes.html">Field Notes</a><a href="index.html#contact" class="nav-contact">Get in touch <span>↗</span></a>
+    </nav>
+  </header>
+  <main class="works-main wrap">
+    <div class="works-intro">
+      <p class="eyebrow">THE PROJECT ARCHIVE</p>
+      <h1>Selected work<span>.</span></h1>
+      <p class="works-tagline">A growing collection of ideas brought to life.</p>
+      <p>Explore AI videos, explainers, documentaries, product adverts, digital products and experiments across the tools and creative processes I use.</p>
+    </div>
+    <div class="filters works-filters" id="works-filters" role="group" aria-label="Filter projects"></div>
+    <div id="works-grid" class="project-grid works-grid" aria-live="polite"><p class="loading">A little something is loading…</p></div>
+  </main>
+  <footer class="site-footer"><a class="footer-logo" href="index.html#top" aria-label="Ifeoma Degge home"><img src="ifeoma-degge-logo-transparent.png" alt="Ifeoma Degge"></a><span>AI Creative Technologist · Turning Curiosity into Useful Things.</span><a href="field-notes.html">Field Notes</a><a href="index.html">Back to portfolio ↑</a></footer>
+  <dialog id="project-dialog" class="project-dialog"><button class="dialog-close" aria-label="Close project">×</button><div id="dialog-content"></div></dialog>
+  <script src="works.js"></script>
+  <script>
+    (()=>{const t=document.querySelector('.menu-toggle'),n=document.querySelector('#main-navigation');if(!t||!n)return;t.addEventListener('click',()=>{const o=t.getAttribute('aria-expanded')==='true';t.setAttribute('aria-expanded',String(!o));t.setAttribute('aria-label',o?'Open menu':'Close menu');n.classList.toggle('is-open',!o)});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{t.setAttribute('aria-expanded','false');n.classList.remove('is-open')}))})();
+  </script>
+</body>
+</html>
