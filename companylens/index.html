@@ -45,6 +45,38 @@
 @media(max-width:760px){#financial-kpis,#innovation-cards{grid-template-columns:minmax(0,1fr)}}
 
 .beta-label{display:inline-flex;border:1px solid #9bbce0;color:#245b99;background:#edf4fc;border-radius:20px;padding:4px 9px;font:10px var(--mono)}.beta-feedback{margin-top:24px;padding:22px}.feedback-form{display:grid;gap:13px;margin-top:16px}.feedback-form label{display:grid;gap:6px;font-size:11px;font-weight:700;color:#344b68}.feedback-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.feedback-form input,.feedback-form select,.feedback-form textarea{width:100%;border:1px solid var(--line);border-radius:4px;padding:11px;background:#fff;color:var(--text);font:12px var(--sans)}.feedback-form textarea{resize:vertical;line-height:1.6}.feedback-form .optional{font-weight:400;color:#8794a5}.feedback-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important}@media(max-width:700px){.feedback-fields{grid-template-columns:1fr}}
+
+/* CompanyLens report layout: full-width, aligned comparison cards */
+.wrap{max-width:1600px;width:100%;padding-left:clamp(18px,3vw,44px);padding-right:clamp(18px,3vw,44px)}
+#tab-profiles{display:none}
+#tab-profiles.active{display:block}
+#tab-profiles>#profile-cards{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:16px}
+#tab-profiles>#profile-cards>.company-card{width:100%;height:100%;min-width:0}
+#workforce-panel-root{display:block;width:100%;min-width:0;margin-top:18px}
+#workforce-panel-root>.workforce-disclosures{width:100%;max-width:none;margin:0;padding:22px}
+.workforce-disclosures .company-cards{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:16px}
+.workforce-disclosures .company-card{width:100%;height:100%;min-width:0}
+.workforce-headcount{padding:15px;border:1px solid #e4ebf3;border-radius:5px;background:#f7faff;display:grid;gap:6px}
+.workforce-headcount>strong{font:700 clamp(25px,3vw,34px) var(--display);letter-spacing:-1px;color:#17385d}
+.workforce-headcount .brief-copy{margin:0}
+#swot-cards{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:16px}
+#swot-cards>.company-card{width:100%;height:100%;min-width:0;display:flex;flex-direction:column}
+#swot-cards .swot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));align-items:stretch;flex:1;gap:12px}
+#swot-cards .swot-cell{height:100%;min-height:190px;min-width:0;display:flex;flex-direction:column;overflow-wrap:anywhere}
+#swot-cards .swot-cell .evidence-findings{margin:0;padding-left:16px}
+#innovation-cards{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:16px}
+#innovation-cards>.innovation-company{width:100%;height:100%;min-width:0;display:flex;flex-direction:column;padding:22px}
+#innovation-cards .innovation-company>section{flex:1;min-width:0;padding-top:10px;border-top:1px solid var(--line)}
+#innovation-cards .innovation-company .evidence-findings{margin:8px 0;padding-left:18px}
+#innovation-cards .innovation-company .evidence-findings li{overflow-wrap:anywhere}
+#tab-innovation>.ai-caveats{width:100%;max-width:none}
+#tab-innovation>.live-risk-evidence{width:100%}
+#tab-innovation>.live-risk-evidence>.panel{width:100%}
+#tab-swot,#tab-innovation,#tab-profiles{width:100%;max-width:none}
+#tab-swot>.section-line{width:100%}
+#tab-swot>.brief-copy{max-width:none}
+@media(max-width:900px){#tab-profiles>#profile-cards,#swot-cards,#innovation-cards,.workforce-disclosures .company-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){#tab-profiles>#profile-cards,#swot-cards,#innovation-cards,.workforce-disclosures .company-cards{grid-template-columns:minmax(0,1fr)}#swot-cards .swot-grid{grid-template-columns:1fr;grid-template-rows:auto}#swot-cards .swot-cell{min-height:0}}
 </style>
 </head>
 <body>
