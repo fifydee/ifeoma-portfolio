@@ -13,10 +13,24 @@
 @media(max-width:900px){.topnav{display:none}.overview-grid{grid-template-columns:1fr 1fr}.overview-grid .insight-panel{grid-column:1/-1}.company-cards{grid-template-columns:1fr}.analyst-layout{grid-template-columns:1fr}.lower-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.topbar{height:60px}.top-actions .quiet-btn{display:none}.hero{padding-top:45px;padding-bottom:34px}.hero h1{letter-spacing:-1.4px}.hero-foot{flex-wrap:wrap;line-height:1.8}.workspace{padding-top:20px}.company-chip{min-width:calc(50% - 6px);flex:1}.add-company{flex:1;justify-content:center}.run-btn{width:100%;margin-top:2px}.report-head{align-items:flex-start;flex-direction:column}.report-actions{width:100%}.report-actions button{flex:1}.overview-grid{grid-template-columns:1fr}.overview-grid .insight-panel{grid-column:auto}.tabs{margin-right:-18px}.tab{padding:11px 10px}.panel{padding:15px}.swot-grid{grid-template-columns:1fr 1fr}.disclosure,.footer{flex-direction:column}.footer{gap:10px;align-items:flex-start}.chat-panel{min-height:540px}.message{max-width:96%}}
 @media print{.topbar,.workspace,.report-actions,.tabs,.chat-input-row,.suggestions,.feedback-row,.footer{display:none!important}body{background:white}.hero{padding:20px;background:white;color:#172338}.hero h1{font-size:25px;color:#172338}.hero h1 em{color:#3278d4}.hero-copy,.hero-foot{color:#65758b}.content{padding:15px}.tab-panel{display:block!important;break-inside:avoid}.panel,.company-card{break-inside:avoid;box-shadow:none}.disclosure{display:flex}}
-.evidence-findings{padding-left:18px;margin:10px 0}.evidence-findings li{margin:10px 0;line-height:1.55}.evidence-findings .source-status{display:inline-block;margin-left:8px;font-size:9px}.ai-caveats{margin-top:16px}.ai-caveats li{margin:7px 0}.ai-caveats a{color:var(--blue);text-decoration:underline}\n
+.evidence-findings{padding-left:18px;margin:10px 0}.evidence-findings li{margin:10px 0;line-height:1.55}.evidence-findings .source-status{display:inline-block;margin-left:8px;font-size:9px}.ai-caveats{margin-top:16px}.ai-caveats li{margin:7px 0}.ai-caveats a{color:var(--blue);text-decoration:underline}
 /* Report readability improvements */
 #position-table table th,#position-table table td{text-align:left;vertical-align:top;white-space:normal;line-height:1.65}#position-table table td{font-size:12px;min-width:180px;padding:15px}.swot-cell{padding:16px;min-height:140px}.swot-cell h4{font:700 13px var(--display);letter-spacing:.2px;margin-bottom:10px}.swot-cell p,.swot-cell li{font-size:12px;line-height:1.7}.swot-grid{gap:10px}.company-card h3{font-size:16px}.company-card p,.brief-copy{font-size:12px;line-height:1.75}.evidence-findings li{font-size:12px;line-height:1.75;margin:12px 0}.evidence-findings li strong{font-size:12px}.glance-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:9px;margin-top:12px}.glance-company{border:1px solid var(--line);background:#f9fbfe;border-radius:5px;padding:13px}.glance-company h4{font:700 13px var(--display);margin:0 0 10px}.glance-metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px}.glance-metrics strong{display:block;font:700 16px var(--display);color:#18365b}.glance-metrics small{font-size:10px;color:#718096}.glance-company p{font-size:10px;color:#718096;line-height:1.5;margin:9px 0 0}.glance-summary{font-size:12px;line-height:1.75;color:#344b68}@media(max-width:700px){.swot-grid{grid-template-columns:1fr 1fr}}
- .position-ai-section{border-top:1px solid var(--line);padding-top:13px;margin-top:13px}.position-ai-section h4{font:700 13px var(--display);color:#284766;margin:0 0 8px}.position-company-grid{grid-template-columns:1fr;gap:13px}.position-company{padding:20px}.position-company>h3{font:700 17px var(--display);margin:7px 0 15px}.swot-company{padding:20px}.swot-company>h3{font:700 17px var(--display);margin:7px 0 15px}.innovation-company{display:flex;flex-direction:column;gap:12px}.innovation-company h4{font:700 13px var(--display);color:#284766;margin:0 0 8px}.swot-cell{min-height:140px;padding:15px}.swot-cell h4{font:700 13px var(--display);letter-spacing:.2px;margin-bottom:10px}.evidence-findings li{font-size:12px;line-height:1.7;margin:11px 0}.evidence-findings li strong{font-size:12px;color:#253e5c} @media(max-width:700px){.position-ai-section{padding-top:10px}} 
+ .position-ai-section{border-top:1px solid var(--line);padding-top:13px;margin-top:13px}.position-ai-section h4{font:700 13px var(--display);color:#284766;margin:0 0 8px}.position-company-grid{grid-template-columns:1fr;gap:13px}.position-company{padding:20px}
+.report-status{margin:10px 0 16px;line-height:1.6}
+.workforce-disclosures .company-cards{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:16px}
+.workforce-card{display:flex;flex-direction:column;min-width:0;padding:21px;height:100%;gap:13px}
+.workforce-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+.workforce-card-head h3{font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.workforce-company-meta{display:block;margin-top:5px;color:#8290a2;font:10px var(--mono)}
+.workforce-evidence-label{flex:0 0 auto;padding:5px 7px;border-radius:3px;background:#f0f5fb;color:#496b93;font:9px var(--mono);letter-spacing:.3px}
+.workforce-card-body{display:grid;gap:10px;flex:1}
+.workforce-passage{margin:0;padding:12px 13px;border:1px solid #edf0f4;border-radius:5px;background:#fafbfd;color:#52647a;font-size:12px;line-height:1.75;overflow-wrap:anywhere}
+.workforce-empty{background:#f7f9fc;color:#78879a}
+.workforce-card-source{padding-top:10px;border-top:1px solid var(--line);font-size:11px}
+#tab-feedback .beta-feedback{margin-top:0}
+#tab-feedback.active{max-width:100%}
+@media(max-width:760px){.workforce-disclosures .company-cards{grid-template-columns:1fr}.workforce-card{padding:17px}}.position-company>h3{font:700 17px var(--display);margin:7px 0 15px}.swot-company{padding:20px}.swot-company>h3{font:700 17px var(--display);margin:7px 0 15px}.innovation-company{display:flex;flex-direction:column;gap:12px}.innovation-company h4{font:700 13px var(--display);color:#284766;margin:0 0 8px}.swot-cell{min-height:140px;padding:15px}.swot-cell h4{font:700 13px var(--display);letter-spacing:.2px;margin-bottom:10px}.evidence-findings li{font-size:12px;line-height:1.7;margin:11px 0}.evidence-findings li strong{font-size:12px;color:#253e5c} @media(max-width:700px){.position-ai-section{padding-top:10px}} 
 .methodology-panel{padding:22px}.methodology-panel>h3{font:700 19px var(--display);margin:8px 0 10px}.method-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}.method-grid article{background:#f7f9fc;border:1px solid var(--line);border-radius:5px;padding:16px}.method-grid h4{font:700 13px var(--display);color:#23476b;margin:0 0 8px}.method-grid p{font-size:12px;line-height:1.7;color:#53657a;margin:0}.method-footnote{margin-top:15px;padding:13px 15px;border-left:3px solid #4a82c5;background:#f1f5fb;font-size:11px;line-height:1.7;color:#4d6179}@media(max-width:700px){.method-grid{grid-template-columns:1fr}}
 
 .beta-label{display:inline-flex;border:1px solid #9bbce0;color:#245b99;background:#edf4fc;border-radius:20px;padding:4px 9px;font:10px var(--mono)}.beta-feedback{margin-top:24px;padding:22px}.feedback-form{display:grid;gap:13px;margin-top:16px}.feedback-form label{display:grid;gap:6px;font-size:11px;font-weight:700;color:#344b68}.feedback-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.feedback-form input,.feedback-form select,.feedback-form textarea{width:100%;border:1px solid var(--line);border-radius:4px;padding:11px;background:#fff;color:var(--text);font:12px var(--sans)}.feedback-form textarea{resize:vertical;line-height:1.6}.feedback-form .optional{font-weight:400;color:#8794a5}.feedback-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important}@media(max-width:700px){.feedback-fields{grid-template-columns:1fr}}
@@ -42,8 +56,9 @@
 </section>
 <main class="wrap content" id="report">
 <div class="report-head"><div><div class="report-overline">COMPARATIVE INTELLIGENCE BRIEF · EVIDENCE-LED REPORT</div><h2 id="report-title">Your company comparison</h2><div class="report-sub" id="report-sub">Select companies and generate a report to retrieve reported financial facts and source references</div></div><div class="report-actions"><button class="outline-btn" onclick="window.print()">↓ Export PDF</button><button class="outline-btn" onclick="toast('Report saving is not available yet. Use Export PDF to keep a copy of this report.')">＋ Save report</button></div></div>
-<div id="ai-report-status" class="brief-copy" style="margin:10px 0" aria-live="polite">Generate a comparison to retrieve filing evidence and build the AI-assisted strategic assessment.</div>\n<div class="tabs" role="tablist" aria-label="Report sections">
-<button class="tab active" data-tab="overview">Executive brief</button><button class="tab" data-tab="profiles">Company profiles</button><button class="tab" data-tab="financials">Financials</button><button class="tab" data-tab="position">Competitive position</button><button class="tab" data-tab="swot">SWOT analysis</button><button class="tab" data-tab="innovation">Innovation & risk</button><button class="tab" data-tab="analyst">AI analyst</button><button class="tab" data-tab="sources">Sources & method</button>
+<div id="ai-report-status" class="brief-copy report-status" aria-live="polite">Generate a comparison to retrieve filing evidence and build the AI-assisted strategic assessment.</div>
+<div class="tabs" role="tablist" aria-label="Report sections">
+<button class="tab active" data-tab="overview">Executive brief</button><button class="tab" data-tab="profiles">Company profiles</button><button class="tab" data-tab="financials">Financials</button><button class="tab" data-tab="position">Competitive position</button><button class="tab" data-tab="swot">SWOT analysis</button><button class="tab" data-tab="innovation">Innovation & risk</button><button class="tab" data-tab="analyst">AI analyst</button><button class="tab" data-tab="sources">Sources & method</button><button class="tab" data-tab="feedback">Feedback</button>
 </div>
 <section class="tab-panel active" id="tab-overview">
 <div class="grid overview-grid" id="overview-cards"></div>
@@ -82,7 +97,7 @@
 <div class="method-footnote"><strong>Evidence labels:</strong> Reported = stated in a source; Derived = calculated from reported data; Interpretation = an evidence-based explanation; Hypothesis = a possibility that needs further verification.</div>
 </div>
 </section>
-<section class="panel table-panel beta-feedback" id="feedback">
+<section class="tab-panel" id="tab-feedback"><div class="panel table-panel beta-feedback" id="feedback">
 <div class="panel-kicker">HELP SHAPE COMPANYLENS</div><h3>Share your feedback</h3>
 <p class="brief-copy">Trying CompanyLens? Tell us what worked, what was confusing, or what you think should improve. Feedback is reviewed to guide the next version. Please do not include passwords or sensitive personal information.</p>
 <form id="feedback-form" class="feedback-form">
@@ -96,7 +111,7 @@
 <label>Email address <span class="optional">(optional, only if you would like a response)</span><input id="feedback-email" type="email" maxlength="200" placeholder="you@example.com"></label>
 <input id="feedback-website" class="feedback-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button class="run-btn" type="submit" id="feedback-submit">Send feedback</button><span id="feedback-status" class="brief-copy" role="status" aria-live="polite"></span>
-</form></section>
+</form></div></section>
 <div class="disclosure"><span>COMPANYLENS · EVIDENCE-LED COMPANY RESEARCH</span><span>Reported figures are attributed to their filings. Derived metrics and analyst interpretation are identified separately. Not investment advice.</span></div>
 </main>
 <footer class="footer"><strong>CompanyLens</strong><span>See the companies behind the numbers.</span><span>Research, made clearer.</span></footer>
@@ -298,7 +313,8 @@ function renderStrategicResearch(research){
  }).join('');
  const workforceCards=records.map(r=>{
   const items=get(r,'workforce');
-  return '<article class="company-card"><h3>'+escapeHtml(r.company.name)+'</h3>'+(items.length?items.slice(0,5).map(x=>'<p class="brief-copy">'+escapeHtml(String(x).replace(/^[“”"'\s]+|[“”"'\s]+$/g,''))+'</p>').join(''):'<p class="brief-copy">No clear employee-count disclosure was identified in the extracted annual filing text. The analyst must not estimate a headcount without another cited source.</p>')+'<p class="metric-sub">'+link(r)+'</p></article>';
+  const passages=items.length?items.slice(0,5).map(x=>'<p class="workforce-passage">'+escapeHtml(String(x).replace(/^[“”"'\s]+|[“”"'\s]+$/g,''))+'</p>').join(''):'<p class="workforce-passage workforce-empty">No clear employee-count disclosure was identified in the extracted annual filing text. CompanyLens will not estimate a headcount without another cited source.</p>';
+  return '<article class="company-card workforce-card"><div class="workforce-card-head"><div><h3>'+escapeHtml(r.company.name)+'</h3><span class="workforce-company-meta">'+escapeHtml(r.company.ticker||'Company')+' · annual filing</span></div><span class="workforce-evidence-label">FILING EVIDENCE</span></div><div class="workforce-card-body">'+passages+'</div><div class="workforce-card-source">'+link(r)+'</div></article>';
  }).join('');
  const profileRoot=$('#profile-cards');
  const oldWorkforce=profileRoot.querySelector('.workforce-disclosures');if(oldWorkforce)oldWorkforce.remove();
@@ -409,6 +425,9 @@ function renderReport(){
 }
 function switchTab(name){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.id==='tab-'+name));}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+const feedbackNav=document.querySelector('.topnav a[href="#feedback"]');
+if(feedbackNav)feedbackNav.addEventListener('click',e=>{e.preventDefault();switchTab('feedback');$('#report').scrollIntoView({behavior:'smooth',block:'start'});});
+document.querySelectorAll('.topnav a[href="#report"],.topnav a[href="#analyst"],.topnav a[href="#sources"]').forEach(a=>a.addEventListener('click',()=>{const target=a.getAttribute('href');if(target==='#analyst')switchTab('analyst');else if(target==='#sources')switchTab('sources');else switchTab('overview');}));
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3600)}
 function feedback(v){$('#feedback-category').value=v==='yes'?'positive':'usability';$('#feedback-form').scrollIntoView({behavior:'smooth',block:'center'});}
 function addMessage(text,who){const m=document.createElement('div');m.className='message '+who;m.textContent=text;if(who==='assistant'){const s=document.createElement('small');s.textContent='AI-ASSISTED · SOURCE-GROUNDED';m.append(s)}$('#chat-messages').append(m);$('#chat-messages').scrollTop=$('#chat-messages').scrollHeight}
