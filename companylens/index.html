@@ -324,16 +324,23 @@ function renderStrategicResearch(research){
  }).join('');
  const workforceCards=records.map(r=>{
   const items=get(r,'workforce');
-  const passages=items.length?items.slice(0,5).map(x=>'<p class="workforce-passage">'+escapeHtml(String(x).replace(/^[“”"'\s]+|[“”"'\s]+$/g,''))+'</p>').join(''):'<p class="workforce-passage workforce-empty">No clear employee-count disclosure was identified in the extracted annual filing text. CompanyLens will not estimate a headcount without another cited source.</p>';
+  const passages=items.length?items.slice(0,5).map(x=>'<p class="workforce-passage">'+escapeHtml(String(x).replace(/^[“”"'\\s]+|[“”"'\\s]+$/g,''))+'</p>').join(''):'<p class="workforce-passage workforce-empty">No explicit headcount statement was extracted from the filing text.</p>';
   const rows=Array.isArray(r.data.workforceRows)?r.data.workforceRows:[];
+  const wr=r.data.workforceResearch||{};
+  const count=Number(wr.headcount);
+  const hasCount=wr.status==='reported'&&Number.isFinite(count)&&count>0;
+  const countPanel=hasCount?'<div class="workforce-headcount"><span class="metric-sub">REPORTED HEADCOUNT</span><strong>'+escapeHtml(count.toLocaleString())+'</strong><p class="brief-copy">As of '+escapeHtml(wr.asOf||'date not stated')+' · '+escapeHtml(wr.definition||'Employee definition not fully specified')+'</p><span class="workforce-evidence-label">'+escapeHtml(wr.sourceType||'Sourced disclosure')+' · '+escapeHtml(wr.confidence||'medium')+' confidence</span>'+(wr.scope?'<p class="metric-sub">Scope: '+escapeHtml(wr.scope)+'</p>':'')+(wr.excerpt?'<p class="workforce-passage">'+escapeHtml(wr.excerpt)+'</p>':'')+'</div>':'<div class="workforce-headcount workforce-empty"><strong>Verified headcount not established</strong><p class="brief-copy">CompanyLens checked the annual filing and attempted an external source search where configured. It will not substitute an estimate or present an unverified number.</p><p class="metric-sub">'+escapeHtml(wr.searchNotes||'No reliable dated headcount was found in the available sources.')+'</p></div>';
+  const sources=Array.isArray(wr.sources)?wr.sources:[];
+  const sourceLinks=sources.filter(s=>s.url&&/^https:\\/\\//i.test(s.url)).map(s=>'<a href="'+escapeHtml(s.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(s.title||s.url)+' ↗</a>').join(' · ');
   const workforceTable=rows.length?'<div class="table-scroll workforce-table-wrap"><table class="workforce-table"><thead><tr><th>Location / measure</th><th>Reported disclosure</th></tr></thead><tbody>'+rows.map(row=>'<tr><td>'+escapeHtml(row.label)+'</td><td>'+escapeHtml(row.values.join(' · '))+'</td></tr>').join('')+'</tbody></table></div>':'';
-  return '<article class="company-card workforce-card"><div class="workforce-card-head"><div><h3>'+escapeHtml(r.company.name)+'</h3><span class="workforce-company-meta">'+escapeHtml(r.company.ticker||'Company')+' · annual filing</span></div><span class="workforce-evidence-label">FILING EVIDENCE</span></div><div class="workforce-card-body">'+passages+workforceTable+'</div><div class="workforce-card-source">'+link(r)+'</div></article>';
+  const breakdown=Array.isArray(wr.breakdown)&&wr.breakdown.length?'<div class="table-scroll workforce-table-wrap"><table class="workforce-table"><thead><tr><th>Breakdown</th><th>Reported value</th></tr></thead><tbody>'+wr.breakdown.map(row=>'<tr><td>'+escapeHtml(row.label||'')+'</td><td>'+escapeHtml(row.value||'')+'</td></tr>').join('')+'</tbody></table></div>':'';
+  return '<article class="company-card workforce-card"><div class="workforce-card-head"><div><h3>'+escapeHtml(r.company.name)+'</h3><span class="workforce-company-meta">'+escapeHtml(r.company.ticker||'Company')+' · annual filing + source search</span></div><span class="workforce-evidence-label">'+(hasCount?'HEADCOUNT SOURCED':'EVIDENCE REVIEW')+'</span></div><div class="workforce-card-body">'+countPanel+passages+workforceTable+breakdown+'</div><div class="workforce-card-source">'+link(r)+(sourceLinks?' · '+sourceLinks:'')+'</div></article>';
  }).join('');
  const profileRoot=$('#profile-cards');
  const workforceRoot=$('#workforce-panel-root');
  workforceRoot.innerHTML='';
  const workforcePanel=document.createElement('div');workforcePanel.className='panel table-panel workforce-disclosures';
- workforcePanel.innerHTML='<div class="panel-kicker">WORKFORCE & OPERATIONS</div><h3>What the annual filings disclose about employees</h3><p class="brief-copy">These are filing passages, not automatically comparable headcount figures. The analyst checks the date and definition before making a ranking.</p><div class="company-cards">'+workforceCards+'</div>';
+ workforcePanel.innerHTML='<div class="panel-kicker">WORKFORCE & OPERATIONS</div><h3>Employee headcount and operating workforce evidence</h3><p class="brief-copy">CompanyLens checks the latest annual filing first, then searches for dated disclosures on official company channels and credible external publications when a filing count is not found. Counts are not assumed comparable until dates and definitions are reviewed.</p><div class="company-cards">'+workforceCards+'</div>';
  workforceRoot.append(workforcePanel);
  $('#innovation-cards').innerHTML=records.map(r=>{
   const innovation=get(r,'innovation'), strategy=get(r,'strategy'), risks=get(r,'risks');
