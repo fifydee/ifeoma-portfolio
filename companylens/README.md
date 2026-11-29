@@ -15,7 +15,7 @@ The aim is to make company comparisons easier to follow and verify. CompanyLens 
 - Live company search, structured XBRL financial facts and annual filing retrieval currently support selected US SEC registrants.
 - A ticker-directory match is a candidate record; it does not independently prove a company's current exchange listing.
 - International exchange coverage, including African and Nigerian exchanges, is not yet implemented.
-- Employee counts are taken only from explicit filing passages or cited sources. Dates and workforce definitions must be checked before ranking companies.
+- Workforce research now scans annual filing text and employee-related table rows, then attempts a Responses API web search when the filing does not yield a headcount. It prioritizes dated official issuer disclosures and requires a cited URL for externally sourced counts. A verified figure is not guaranteed for every issuer; missing evidence is reported honestly rather than fabricated.
 - Missing or non-comparable values should remain unavailable rather than being estimated.
 
 ## Technical overview
@@ -45,10 +45,11 @@ A Cloudflare Pages middleware applies short-term per-IP request limits to the Co
 
 1. Compare two or three supported US issuers.
 2. Check each reported value against its linked filing and reporting period.
-3. Ask the analyst a workforce question and verify the count, date, definition and sources.
-4. Check that unsupported claims are marked as unavailable or uncertain.
-5. Submit a feedback form after the D1 binding is configured.
-6. Review OpenAI API usage and Cloudflare logs.
+3. Compare issuers with different workforce disclosure styles; verify each count, as-of date, definition, scope and source URL. Check that employees are not mixed with contractors or franchise workers.
+4. Confirm that the workforce web-search fallback works with `OPENAI_API_KEY` configured and that the UI clearly reports when no verified figure is found.
+5. Check that unsupported claims are marked as unavailable or uncertain.
+6. Submit a feedback form after the D1 binding is configured.
+7. Review OpenAI API usage and Cloudflare logs.
 
 ## Product positioning
 
@@ -57,3 +58,8 @@ CompanyLens is free to explore and exists to demonstrate product thinking, resea
 ## Important limitations
 
 SEC XBRL facts are company-filed disclosures and may omit custom tags, non-GAAP measures or details that require reading the full filing. Annual reports describe company management's view of its business and risks; extracted passages are not independent verification. AI-generated analysis can be incomplete or wrong. Always inspect the cited source before relying on a claim.
+
+
+## Cloudflare Pages deployment notes
+
+This repository is a monorepo-style portfolio repository. For a Pages project connected to this repository, configure the project root directory as `companylens`, leave the build command blank (the frontend is static HTML), and use `.` as the build output directory so that the `functions/` directory is included. Set `SEC_USER_AGENT` and `OPENAI_API_KEY` as Pages Functions production secrets. A push to the configured production branch triggers deployment only if Git integration and automatic production deployments are enabled. Verify the deployment commit and status in Cloudflare Pages before sharing the live URL.
