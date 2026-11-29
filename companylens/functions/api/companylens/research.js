@@ -38,7 +38,7 @@ export async function onRequestGet({ request, env }) {
       competition: pick(sentences, /compet(e|ition|itive)|market share|pricing|price leadership|customer experience|market position|retail landscape/i, 8),
       strategy: pick(sentences, /strategy|strategic|investment in|automation|digital|artificial intelligence|\bAI\b|technology|innovation|growth initiative/i, 10),
       risks: pick(sentences, /risk|may adversely|could adversely|uncertaint|supply chain|cyber|regulat|litigation|labor|wage|inflation|consumer demand/i, 12),
-      innovation: pick(sentences, /research and development|\bR&D\b|artificial intelligence|\bAI\b|technology|automation|patent|digital platform|machine learning/i, 10)      innovation: pick(sentences, /research and development|\bR&D\b|artificial intelligence|\bAI\b|technology|automation|patent|digital platform|machine learning/i, 10),
+      innovation: pick(sentences, /research and development|\bR&D\b|artificial intelligence|\bAI\b|technology|automation|patent|digital platform|machine learning/i, 10),
       workforce: pick(sentences, /employees?|employed|workforce|headcount|personnel|staffing|independent contractors|temporary personnel/i, 12)
     };
     const workforceRows = extractWorkforceRows(html);
@@ -57,12 +57,12 @@ export async function onRequestGet({ request, env }) {
 
 function extractWorkforceRows(html) {
   const rows = [], seen = new Set();
-  for (const match of html.matchAll(/<tr\\b[^>]*>([\\s\\S]*?)<\\/tr>/gi)) {
-    const cells = [...match[1].matchAll(/<t[dh]\\b[^>]*>([\\s\\S]*?)<\\/t[dh]>/gi)].map(cell => cleanCell(cell[1])).filter(Boolean);
+  for (const match of html.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
+    const cells = [...match[1].matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/gi)].map(cell => cleanCell(cell[1])).filter(Boolean);
     if (cells.length < 2) continue;
-    const label = cells[0].replace(/\\s+/g, " ").trim();
+    const label = cells[0].replace(/\s+/g, " ").trim();
     if (!/^(total employees|united states|canada|other international|international|total workforce|employees)$/i.test(label)) continue;
-    const values = cells.slice(1).filter(value => /\\d/.test(value)).slice(0, 6);
+    const values = cells.slice(1).filter(value => /\d/.test(value)).slice(0, 6);
     if (!values.length) continue;
     const key = (label + "|" + values.join("|")).toLowerCase();
     if (!seen.has(key)) { seen.add(key); rows.push({ label, values }); }
@@ -71,10 +71,10 @@ function extractWorkforceRows(html) {
   return rows;
 }
 function cleanCell(value) {
-  return String(value || "").replace(/<script[\\s\\S]*?<\\/script>/gi, " ").replace(/<style[\\s\\S]*?<\\/style>/gi, " ").replace(/<[^>]+>/g, " ")
+  return String(value || "").replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;|&#160;/gi, " ").replace(/&amp;/gi, "&").replace(/&quot;/gi, '"').replace(/&#39;|&apos;/gi, "'")
-    .replace(/&lt;/gi, "<").replace(/&gt;/gi, ">").replace(/&#(\\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/\\s+/g, " ").trim();
+    .replace(/&lt;/gi, "<").replace(/&gt;/gi, ">").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/\s+/g, " ").trim();
 }
 function pick(sentences, pattern, limit) {
   const seen = new Set(), out = [];
