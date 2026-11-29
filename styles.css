@@ -410,10 +410,10 @@
 .note-article .note-hero-image{height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;object-position:center;background:#101827}
 
 
-/* Compact selected-work cards and preserve complete cover artwork. */
+/* Compact selected-work cards with edge-to-edge cover images. */
 .project-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 18px;align-items:start}
-.project-image{aspect-ratio:1.5;background:#e7e2d9}
-.project-image img{object-fit:contain}
+.project-image{aspect-ratio:1.5;background:#e7e2d9;overflow:hidden}
+.project-image img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 .project-card:hover .project-image img{transform:none}
 .project-meta{font-size:9px;margin:12px 0 5px;letter-spacing:1px}
 .project-card h3{font-size:21px;line-height:1.25;margin-bottom:6px}
