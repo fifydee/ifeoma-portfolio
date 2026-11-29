@@ -404,3 +404,7 @@
 .note-project-cta a:hover{transform:translateY(-2px);background:#b4d4ff}
 .note-project-cta a span{font-size:17px;line-height:1}
 @media(max-width:760px){.note-inline-figure{margin:24px 0}.note-inline-figure img{padding:7px;border-radius:10px}.note-project-cta{padding:25px 22px;margin:32px 0 10px}.note-project-cta a{width:100%;justify-content:center;box-sizing:border-box}}
+
+
+/* Preserve the complete CompanyLens interface in the Field Note hero. The prior cover crop clipped the top navigation and logo. */
+.note-article .note-hero-image{height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;object-position:center;background:#101827}
