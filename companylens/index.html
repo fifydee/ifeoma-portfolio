@@ -400,8 +400,6 @@ function renderStrategicResearch(research){
   const innovation=get(r,'innovation'), strategy=get(r,'strategy'), risks=get(r,'risks');
   return '<article class="panel"><div class="panel-kicker">'+escapeHtml(r.company.ticker)+' · ANNUAL FILING EVIDENCE</div><h3>'+escapeHtml(r.company.name)+'</h3><strong>Technology and innovation disclosures</strong>'+cell(innovation)+'<strong>Strategic investment and execution</strong>'+cell(strategy.slice(0,3))+'<strong>Related execution risks</strong>'+cell(risks.slice(0,3))+'<p class="metric-sub">'+link(r)+'</p></article>';
  }).join('');
- const riskTable='<div class="panel table-panel"><div class="panel-kicker">Filing-grounded risk evidence</div><h3>Risks disclosed by the selected issuers</h3><div class="company-cards">'+records.map(r=>'<article class="company-card"><h3>'+escapeHtml(r.company.name)+'</h3>'+cell(get(r,'risks').slice(0,7))+'<p class="metric-sub">'+link(r)+'</p></article>').join('')+'</div></div>';
- const innovationRoot=$('#tab-innovation');const prior=innovationRoot.querySelector('.live-risk-evidence');if(prior)prior.remove();const holder=document.createElement('div');holder.className='live-risk-evidence';holder.innerHTML=riskTable;innovationRoot.append(holder);
  const methodology=records.map(r=>escapeHtml(r.company.name)+': '+escapeHtml(r.data.methodology)).join(' ');
  renderAtAGlance(null);
 }
