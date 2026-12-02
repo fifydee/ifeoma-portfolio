@@ -13,8 +13,10 @@ content:
     list: true
     view:
       primary: title
-      sort: title
-      order: asc
+      sort: [title]
+      default:
+        sort: title
+        order: asc
     fields:
       - name: title
         label: Project title
@@ -93,8 +95,10 @@ content:
     list: true
     view:
       primary: title
-      sort: date
-      order: desc
+      sort: [date]
+      default:
+        sort: date
+        order: desc
     fields:
       - name: title
         label: Note title
