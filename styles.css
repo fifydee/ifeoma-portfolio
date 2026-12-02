@@ -441,3 +441,19 @@
 .note-read-link{font-size:13px}
 @media(max-width:1000px){.notes-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px}}
 @media(max-width:760px){.works-main{padding:52px 0 75px}.works-intro h1{font-size:54px}.notes-grid{grid-template-columns:1fr;gap:24px}.note-card-copy{padding:19px}}
+
+
+/* Selected work: consistent card rhythm across the homepage and Work archive. */
+.project-grid{align-items:stretch}
+.project-card{display:flex;flex-direction:column;height:100%;min-width:0}
+.project-card h3{min-height:2.5em}
+.project-card p{
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:4;
+  line-clamp:4;
+  overflow:hidden;
+  min-height:6.6em;
+  max-height:6.6em;
+  margin:0;
+}
