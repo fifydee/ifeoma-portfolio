@@ -60,7 +60,7 @@ content:
         type: image
         options:
           path: public/uploads
-          extensions: [jpg, jpeg, png, webp]
+          extensions: [jpg, jpeg, png, webp, svg]
       - name: video
         label: YouTube or Vimeo link
         type: string
@@ -142,7 +142,7 @@ content:
         type: image
         options:
           path: public/uploads
-          extensions: [jpg, jpeg, png, webp]
+          extensions: [jpg, jpeg, png, webp, svg]
       - name: body
         label: Article
         type: rich-text
