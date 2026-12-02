@@ -41,7 +41,8 @@
     "learning": "What I learned\n\nThis project strengthened my understanding of reference-led AI video production, visual continuity and prompt engineering. It also demonstrated how combining research, storytelling and carefully directed AI visuals can turn complex or overlooked subjects into accessible, engaging content.",
     "image": "/public/uploads/the-journey-of-the-indian-almond.png",
     "video": "https://vimeo.com/1251998542",
-    "featured": true
+    "featured": true,
+    "status": "Published"
   },
   {
     "title": "Process-Led Product Advertising ",
@@ -55,6 +56,7 @@
     "learning": "This project reinforced the importance of storytelling in product advertising. I learnt that the most engaging product videos do more than show what is being sold; they give viewers a reason to care about the product. I also gained valuable experience in maintaining visual consistency across AI-generated scenes, controlling narration and combining individual clips into one cohesive commercial.",
     "image": "/public/uploads/farm-to-pack-dairy-story-1.png",
     "video": "https://vimeo.com/1252016929",
-    "featured": true
+    "featured": true,
+    "status": "Published"
   }
 ]
