@@ -41,7 +41,20 @@
     "learning": "What I learned\n\nThis project strengthened my understanding of reference-led AI video production, visual continuity and prompt engineering. It also demonstrated how combining research, storytelling and carefully directed AI visuals can turn complex or overlooked subjects into accessible, engaging content.",
     "image": "/public/uploads/the-journey-of-the-indian-almond.png",
     "video": "https://vimeo.com/1251998542",
-    "featured": true,
-    "status": "Published"
+    "featured": true
+  },
+  {
+    "title": "Process-Led Product Advertising | Cinematic AI Video Production",
+    "category": "AI video",
+    "year": "2026",
+    "summary": "A cinematic, process-led product advertising video exploring the journey of fresh milk from dairy farm to finished product. This independent, uncommissioned concept showcases how AI video production can turn a product's story into an engaging visual experience.",
+    "context": "\nThe idea was to take prospective customers on a story-led journey through how a dairy product moves from the farm to the finished pack, rather than simply showcasing the product. Inspired by the eight-hour farm-to-table concept, I developed a cinematic narrative of the journey from Holstein cattle and the dairy farm through milking, processing and packaging. The goal was to show how process-led storytelling can make an everyday product more interesting, desirable and memorable. This is an independently developed, uncommissioned spec project created to demonstrate the possibilities of AI-powered product advertising.",
+    "approach": "I approached the project as a short documentary-style commercial, beginning with an intriguing question about what happens in eight hours. I developed the story around the farm, cattle breed, automated milking equipment, stainless-steel processing systems and final packaging.   \n  \nEach scene was carefully developed to maintain visual continuity, realistic environments of the actual farm and a consistent product identity. The story gradually moves from the natural atmosphere of the farm into the precision of production before revealing the finished product.",
+    "tools": "I used ChatGPT's AI image generation to develop the visual references and scene compositions, then brought them to life using Google Flow's image-to-video generation. \n\nGoogle AI Studio was used to create the narration, while an editing software brought the individual scenes together through cinematic sequencing, sound design, music and final editing. \n\nThe workflow combined AI-assisted visual development with careful storytelling and post-production.",
+    "outcome": "The result is a 50-second cinematic product advertising video that takes viewers through a dairy production journey, from farm to finished pack. Rather than relying on conventional product shots, the film uses process-led storytelling, realistic AI-generated visuals and narration to build interest around the product.   \n  \nThe project demonstrates the potential of AI video production for creating engaging, premium-looking food and beverage commercials.",
+    "learning": "This project reinforced the importance of storytelling in product advertising. I learnt that the most engaging product videos do more than show what is being sold; they give viewers a reason to care about the product. I also gained valuable experience in maintaining visual consistency across AI-generated scenes, controlling narration and combining individual clips into one cohesive commercial.",
+    "image": "/public/uploads/farm-to-pack-dairy-story-1.png",
+    "video": "https://vimeo.com/1252016929",
+    "featured": true
   }
 ]
