@@ -9,7 +9,7 @@
     "tools": "AI-assisted research, OpenAI API, SEC EDGAR company facts and filings, Cloudflare Pages Functions, HTML, CSS and JavaScript.",
     "outcome": "CompanyLens turns a multi-document research task into a structured side-by-side comparison with financial performance, company profiles, competitive analysis, SWOT observations, innovation and risk, source links and follow-up questions.",
     "learning": "The project reinforced that a useful AI tool needs more than a model. It needs a clear problem, trustworthy source data, careful comparisons, visible limitations and a way for people to challenge the results.",
-    "image": "companylens-preview.svg",
+    "image": "/public/uploads/companylens-preview.svg",
     "demo": "https://companylens.pages.dev/",
     "featured": true,
     "status": "Published"
