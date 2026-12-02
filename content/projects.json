@@ -28,5 +28,20 @@
     "video": "https://vimeo.com/1251096279#t=0",
     "featured": true,
     "status": "Published"
+  },
+  {
+    "title": "The Journey of the Indian Almond | AI Explainer Video",
+    "category": "AI video",
+    "year": "2026",
+    "summary": "A cinematic AI-generated botanical explainer exploring the journey of the Indian almond, from fruit growing on a tropical tree to the edible kernel hidden within. A blend of scientific storytelling, premium 3D visuals and AI-powered animation.",
+    "context": "I started with in-depth research about the fruit, followed by script development and scene-by-scene storyboarding. Using reference-led image generation, I established the visual direction and used carefully structured animation prompts to bring each stage to life through cinematic camera movements, botanical detail and visual transitions.",
+    "approach": "For this project, I combined botanical research, creative scripting, and AI-powered visual storytelling. I developed scene-by-scene storyboards, generated photorealistic 3D botanical reference images and used Google Flow to animate them into a cinematic explainer, maintaining visual consistency, realistic fruit anatomy and documentary-style narration throughout.",
+    "tools": "Claude: Concept development, research assistance, scripting.\nChatGPT: AI image generation (creation of detailed botanical reference images and 3D visual assets.\nGoogle Flow: Image-to-video generation, cinematic camera movements and scene animation.\nCreative Methods: Visual storytelling, botanical visualisation, macro cinematography, reference-image consistency and AI-assisted animation.",
+    "outcome": "The result: a premium, cinematic botanical explainer that transforms a simple agricultural subject into an engaging educational experience. \n\nThe finished video demonstrates how AI-generated imagery and animation can communicate natural processes through compelling visual storytelling.",
+    "learning": "What I learned\n\nThis project strengthened my understanding of reference-led AI video production, visual continuity and prompt engineering. It also demonstrated how combining research, storytelling and carefully directed AI visuals can turn complex or overlooked subjects into accessible, engaging content.",
+    "image": "/public/uploads/the-journey-of-the-indian-almond.png",
+    "video": "https://vimeo.com/user266363151/the-journey-of-the-indian-almond-ai-explainer?share=copy",
+    "featured": true,
+    "status": "Draft"
   }
 ]
